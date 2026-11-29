@@ -2,6 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#16123a">
 <title>Tiny Globe</title>
@@ -402,7 +403,7 @@ body.th-desert #bFlip{display:grid}
   background:radial-gradient(circle at 36% 30%,rgba(255,255,255,.3),rgba(255,255,255,0) 30%),radial-gradient(circle at 50% 62%,var(--s1),var(--s2) 76%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.18),inset 0 -10px 20px rgba(0,0,0,.35)}
 .sl-sil::after{content:'';position:absolute;left:8%;right:8%;bottom:1%;height:22%;border-radius:10% 10% 40% 40%/20% 20% 50% 50%;background:linear-gradient(180deg,#6a4430,#2e1d15);box-shadow:inset 0 3px 0 rgba(255,200,150,.25)}
 .sl-sil i{position:absolute;left:0;right:0;top:18%;text-align:center;font-style:normal;font-family:var(--display);font-size:clamp(30px,9vw,58px);color:rgba(255,255,255,.88);-webkit-text-stroke:4px rgba(10,6,30,.6);paint-order:stroke fill}
-.sil-none{--s1:#3a3560;--s2:#1a1733}.sil-desert{--s1:#f6cf8c;--s2:#a25e2a}.sil-sea{--s1:#5cc0ea;--s2:#123a6a}.sil-garden{--s1:#ffc6d8;--s2:#7a4a8a}.sil-planet{--s1:#b89aff;--s2:#1a0f44}.sil-paris{--s1:#b4cbe8;--s2:#2c3a66}.sil-volcano{--s1:#ffb070;--s2:#5a1e1e}.sil-fair{--s1:#ffb0dc;--s2:#4a1e6a}.sil-snow{--s1:#d8ecff;--s2:#4a6aa8}
+.sil-none{--s1:#3a3560;--s2:#1a1733}.sil-desert{--s1:#f6cf8c;--s2:#a25e2a}.sil-sea{--s1:#5cc0ea;--s2:#123a6a}.sil-garden{--s1:#ffc6d8;--s2:#7a4a8a}.sil-planet{--s1:#b89aff;--s2:#1a0f44}.sil-paris{--s1:#b4cbe8;--s2:#2c3a66}.sil-volcano{--s1:#ffb070;--s2:#5a1e1e}.sil-lune{--s1:#b8c4ff;--s2:#141238}.sil-fair{--s1:#ffb0dc;--s2:#4a1e6a}.sil-snow{--s1:#d8ecff;--s2:#4a6aa8}
 .s-lock .sl-sil::before,.s-soon .sl-sil::before{filter:grayscale(.5) brightness(.55)}
 .s-soon{opacity:.55}
 .s-new .sl-sil::before{animation:silglow 2.2s ease-in-out infinite}
@@ -477,6 +478,9 @@ body.th-garden .coin{background:radial-gradient(circle at 34% 28%,#fff0f5 0,#ffb
 body.th-garden .coin svg{filter:drop-shadow(0 1px 0 rgba(90,0,40,.5))}
 body.th-volcano .coin{background:radial-gradient(circle at 34% 28%,#fff6d0 0,#ffc25a 38%,#ff6a2a 75%,#a8281a 100%);box-shadow:inset 0 -4px 0 rgba(80,14,4,.3),inset 0 3px 0 rgba(255,255,255,.55),0 2px 0 #7a1e10}
 body.th-volcano .coin svg{filter:drop-shadow(0 1px 0 rgba(80,14,4,.5))}
+body.th-lune .coin{background:radial-gradient(circle at 34% 28%,#ffffff 0,#cfd8ff 38%,#7a86d8 75%,#2a2a6a 100%);box-shadow:inset 0 -4px 0 rgba(20,20,70,.3),inset 0 3px 0 rgba(255,255,255,.55),0 2px 0 #2a2a6a}
+body.th-lune .coin svg{filter:drop-shadow(0 1px 0 rgba(20,20,70,.5))}
+body.th-lune .price .pc{background:radial-gradient(circle at 35% 30%,#ffffff,#9aa8ff 70%);box-shadow:inset 0 -2px 0 rgba(20,20,70,.3),0 1px 0 rgba(0,0,0,.2)}
 body.th-fair .coin{background:radial-gradient(circle at 34% 28%,#fff4fb 0,#ff9ad4 38%,#d8428e 75%,#7a1a5a 100%);box-shadow:inset 0 -4px 0 rgba(70,10,50,.3),inset 0 3px 0 rgba(255,255,255,.55),0 2px 0 #6a1a50}
 body.th-fair .coin svg{filter:drop-shadow(0 1px 0 rgba(70,10,50,.5))}
 body.th-fair .price .pc{background:radial-gradient(circle at 35% 30%,#fff4fb,#ff7ac0 70%);box-shadow:inset 0 -2px 0 rgba(70,10,50,.3),0 1px 0 rgba(0,0,0,.2)}
@@ -781,11 +785,13 @@ body.th-garden .price .pc{background:radial-gradient(circle at 35% 30%,#fff0f5,#
   <button class="main" data-dev="finish">Finir la boule maintenant</button>
   <button data-dev="prep">Tout acheter sauf la finale</button>
   <button data-dev="secrets">Débloquer les 5 secrets</button>
+  <button data-dev="gifts">Donner les 3 cadeaux</button>
   <button data-dev="garden">Aller au jardin japonais</button>
   <button data-dev="planet">Aller à la petite planète</button>
   <button data-dev="paris">Aller à Paris sous la pluie</button>
   <button data-dev="volcano">Aller à l’île volcanique</button>
   <button data-dev="fair">Aller à la fête foraine</button>
+  <button data-dev="lune">Aller à la base lunaire</button>
   <button data-dev="money">+1 M de monnaie</button>
   <button data-dev="wipe">Tout effacer (2 touches)</button>
 </div>
@@ -834,7 +840,7 @@ body.th-garden .price .pc{background:radial-gradient(circle at 35% 30%,#fff0f5,#
 // ---- langue : 'fr' ou 'zh' (chinois simplifié). Réglage gardé à part pour être connu avant tout le reste ----
 const ZH = (() => { try { const v = localStorage.getItem('tinyglobe_lang'); if (v) return v === 'zh'; } catch (_) {} return /^zh/i.test(navigator.language || ''); })();
 document.documentElement.style.setProperty('--tapTxt', ZH ? '"点击屏幕继续"' : '"Touche l’écran pour continuer"');
-const HTML_ZH = {"Secouer le téléphone": "摇晃手机", "Le vrai téléphone secoue la boule": "摇晃真手机来摇动水晶球", "Recommencer": "重新开始", "Recommencer ?": "重新开始？", "Annuler": "取消", "Économie d’énergie": "省电模式", "Le téléphone chauffe moins": "手机发热更少", "+0 ❄ par seconde": "+0 ❄ / 秒", "Boule terminée ✓ · mode zen": "水晶球已完成 ✓ · 休闲模式", "Secoue fort pour lancer une tempête": "用力摇，掀起暴风雪", "Tout voir": "查看全部", "Tout": "全部", "Village": "村庄", "Bonus": "加成", "0 sur 21": "0 / 21", "Jouer": "开始", "Secoue la boule pour faire tomber la neige": "摇晃水晶球，让雪落下来", "Nouveau dans ton globe !": "水晶球里有新东西！", "Touche pour continuer": "点击继续", "Développement": "开发", "Finir la boule maintenant": "立即完成水晶球", "Tout acheter sauf la finale": "购买全部（终章除外）", "Débloquer les 5 secrets": "解锁 5 个秘密", "Aller au jardin japonais": "前往日式庭园", "Aller à la petite planète": "前往小小星球", "+1 M de monnaie": "+1 M 货币", "Tout effacer (2 touches)": "清空全部（点两次）", "Boule terminée !": "水晶球完成！", "Boule terminée": "水晶球完成", "Tous les secrets": "全部秘密", "Les 3 cadeaux": "3 份礼物", "Poser sur l’étagère": "放上展示架", "Encore un peu": "再玩一会儿", "Mon étagère": "我的展示架", "Retour à ma boule": "回到我的水晶球", "Recommencer cette boule": "重新开始这个水晶球", "Effets sonores": "音效", "Musique": "音乐", "Zoomer sur le village": "放大村庄", "Retourner la boule": "倒转水晶球", "Outils de développement": "开发工具", "Paramètres": "设置", "Langue": "语言", "Fermer": "关闭"};
+const HTML_ZH = {"Secouer le téléphone": "摇晃手机", "Le vrai téléphone secoue la boule": "摇晃真手机来摇动水晶球", "Recommencer": "重新开始", "Recommencer ?": "重新开始？", "Annuler": "取消", "Économie d’énergie": "省电模式", "Le téléphone chauffe moins": "手机发热更少", "+0 ❄ par seconde": "+0 ❄ / 秒", "Boule terminée ✓ · mode zen": "水晶球已完成 ✓ · 休闲模式", "Secoue fort pour lancer une tempête": "用力摇，掀起暴风雪", "Tout voir": "查看全部", "Tout": "全部", "Village": "村庄", "Bonus": "加成", "0 sur 21": "0 / 21", "Jouer": "开始", "Secoue la boule pour faire tomber la neige": "摇晃水晶球，让雪落下来", "Nouveau dans ton globe !": "水晶球里有新东西！", "Touche pour continuer": "点击继续", "Développement": "开发", "Finir la boule maintenant": "立即完成水晶球", "Tout acheter sauf la finale": "购买全部（终章除外）", "Débloquer les 5 secrets": "解锁 5 个秘密", "Donner les 3 cadeaux": "获得 3 份礼物", "Aller au jardin japonais": "前往日式庭园", "Aller à la petite planète": "前往小小星球", "+1 M de monnaie": "+1 M 货币", "Tout effacer (2 touches)": "清空全部（点两次）", "Boule terminée !": "水晶球完成！", "Boule terminée": "水晶球完成", "Tous les secrets": "全部秘密", "Les 3 cadeaux": "3 份礼物", "Poser sur l’étagère": "放上展示架", "Encore un peu": "再玩一会儿", "Mon étagère": "我的展示架", "Retour à ma boule": "回到我的水晶球", "Recommencer cette boule": "重新开始这个水晶球", "Effets sonores": "音效", "Musique": "音乐", "Zoomer sur le village": "放大村庄", "Retourner la boule": "倒转水晶球", "Outils de développement": "开发工具", "Paramètres": "设置", "Langue": "语言", "Fermer": "关闭"};
 (function i18nDom() {
   if (!ZH) return;
   document.documentElement.lang = 'zh-CN';
@@ -873,7 +879,7 @@ function fmt(n) {
 // ---- boule en jeu : 'snow' (village d'hiver) ou 'desert' ----
 let THEME = 'snow', TH = null, TX = null, SHB = 1, GHIDE = false, shelfOpen = false, shelfBusy = false;
 const isD = () => THEME === 'desert';
-const CURSYM = () => ({ desert: '#grain', sea: '#bubble', garden: '#petal', planet: '#stardust', paris: '#drop', volcano: '#ember', fair: '#confetti' })[THEME] || '#flake';
+const CURSYM = () => ({ desert: '#grain', sea: '#bubble', garden: '#petal', planet: '#stardust', paris: '#drop', volcano: '#ember', fair: '#confetti', lune: '#stardust' })[THEME] || '#flake';
 // le symbole de monnaie est écrit ❄ partout dans les textes ; dans le désert il devient le grain de sable
 function cy(t) { if (ZH) t = String(t).replace(/\/s\b/g, '/秒'); return THEME === 'snow' ? t : String(t).replace(/❄/g, `<svg class="sy" aria-hidden="true"><use href="${CURSYM()}"/></svg>`); }
 const isSea = () => THEME === 'sea';
@@ -1018,7 +1024,7 @@ let S = DEF();
 const lv = id => S.lv[id] || 0;
 // difficulté : chaque nouvelle boule coûte un peu plus cher que la précédente (réglé au simulateur :
 // environ 18 min pour la 1re boule et 39 min pour Paris pour un joueur très actif, le double pour un joueur tranquille)
-const PRICE_K = { snow: 1, desert: 1.2, sea: 1.45, garden: 1.7, planet: 1.95, paris: 2.4, volcano: 2.45, fair: 2.7 };
+const PRICE_K = { snow: 1, desert: 1.2, sea: 1.45, garden: 1.7, planet: 1.95, paris: 2.4, volcano: 2.45, fair: 2.7, lune: 3.0 };
 const cost = it => Math.ceil(it.base * (PRICE_K[THEME] || 1) * Math.pow(it.g || 1, lv(it.id)));
 // « Plus de neige » : 12 niveaux bien espacés, qui donnent de plus en plus : +110, +165, +220…
 const moreInc = n => 110 + 55 * (n - 1);
@@ -1040,7 +1046,7 @@ const stormMult = () => lv('fireworks') ? 4 : lv('church') ? 3 : 2;
 const passiveRate = () => (ambientTop() + 3 * lv('folk')) * valueMult() * (1 + goldChance() * 9);
 
 /* ---------- monde (coordonnées locales : rayon du globe = 1, y vers le bas) ---------- */
-const gY = x => 0.28 + 0.14 * x * x;          // relief du sol devant
+const gY = x => THEME === 'lune' ? 0.56 + 0.03 * x * x : 0.28 + 0.14 * x * x;          // relief du sol devant
 const bY = x => 0.16 + 0.20 * x * x;          // colline du fond
 const tY = x => (THEME === 'fair' ? 0.72 : 0.60) + 0.08 * x * x;          // rails du train
 const NB = 48, BX0 = -0.96, BW = 1.92;
@@ -1081,7 +1087,7 @@ const CAPK = 0.0011;
 function capGeom(id) {
   const spc = spriteOf(id);
   if (spc) { if (!spc.d.cap) return null; const o = OBJ[id], b = spriteBox(o, spc), c = spc.d.cap; return { x: b.x0 + c.cx * b.w, hw: c.hw * b.w, apex: b.y0 + c.top * b.h, slope: c.slope, maxT: (spc.d.blob ? 0.018 : 0.03) * o.s }; }
-  if (isSea() || isJ() || isP() || isR() || isV() || isF()) return null;
+  if (isSea() || isJ() || isP() || isR() || isV() || isF() || isL()) return null;
   if (isD()) return capGeomD(id);
   const o = OBJ[id], s = o.s, yb = baseY(o);
   switch (o.kind) {
@@ -1103,7 +1109,7 @@ function popS(key, t0) { const t = (T - (t0 ?? popT[key] ?? -9)) / 0.55; return 
 
 /* ---------- particules de neige ---------- */
 const CAP = 2400;
-const P = { x: new Float32Array(CAP), y: new Float32Array(CAP), vx: new Float32Array(CAP), vy: new Float32Array(CAP), m: new Float32Array(CAP), g: new Uint8Array(CAP), s: new Float32Array(CAP), t: new Uint8Array(CAP) };
+const P = { x: new Float32Array(CAP), y: new Float32Array(CAP), vx: new Float32Array(CAP), vy: new Float32Array(CAP), m: new Float32Array(CAP), g: new Uint8Array(CAP), s: new Float32Array(CAP), t: new Uint8Array(CAP), z: new Uint8Array(CAP) };   // z : soulevé par l'apesanteur (Lune)
 let nF = 0;
 function spawn(x, y, vx, vy, mult, tmp = 0) {
   if (nF >= CAP) { LAST_N = null; return false; }
@@ -1115,13 +1121,13 @@ function spawn(x, y, vx, vy, mult, tmp = 0) {
     else if (vy < 0 && y > -0.05 && y > gY(x) - 0.02) { x = clamp(x, -0.9, 0.9); y = ceilTop(x) + 0.02; vy = rand(0.25, 0.55); vx = vx * 0.5 + rand(-0.12, 0.12); }   // reprise au plafond : elle retombe, puis remonte
   }
   if (isR()) { if (vy < 0) { const q = rainSource(x); x = q.x; y = q.y; } vy = Math.max(vy, rand(0.35, 0.6)); vx = vy * rainSlant() * rand(0.8, 1.2); }
-  P.x[i] = x; P.y[i] = y; P.vx[i] = vx; P.vy[i] = vy; P.m[i] = mult; P.t[i] = tmp;
+  P.x[i] = x; P.y[i] = y; P.vx[i] = vx; P.vy[i] = vy; P.m[i] = mult; P.t[i] = tmp; P.z[i] = 0;
   P.g[i] = Math.random() < (goldRush > 0 ? 0.6 : goldChance()) ? 1 : 0; P.s[i] = rand(0.65, 1.35);
   return true;
 }
 function kill(i) {
   nF--;
-  if (i !== nF) { P.x[i] = P.x[nF]; P.y[i] = P.y[nF]; P.vx[i] = P.vx[nF]; P.vy[i] = P.vy[nF]; P.m[i] = P.m[nF]; P.g[i] = P.g[nF]; P.s[i] = P.s[nF]; P.t[i] = P.t[nF]; }
+  if (i !== nF) { P.x[i] = P.x[nF]; P.y[i] = P.y[nF]; P.vx[i] = P.vx[nF]; P.vy[i] = P.vy[nF]; P.m[i] = P.m[nF]; P.g[i] = P.g[nF]; P.s[i] = P.s[nF]; P.t[i] = P.t[nF]; P.z[i] = P.z[nF]; }
 }
 function settledTotal() { let t = 0; for (let i = 0; i < NB; i++) t += bins[i]; for (const k in capSnow) t += capSnow[k]; return t; }
 function takeSettled() {
@@ -1291,7 +1297,7 @@ const BUY_SFX_D = {
   cloud(t, j) { whoosh(t, 0.9, 0.05, 500, 1500, 0.6); },
   bigtree(t, j) { pad(t, [D4 / 2, A3, D4, 369.99], 0.04, 3); [D4, 369.99, A4, D4 * 2].forEach((f, i) => mallet(t + 0.2 + i * 0.14, f, 0.06)); },
 };
-function sfxBuy(id) { if (!A.ctx) return; ((isD() && BUY_SFX_D[id]) || (isSea() && BUY_SFX_M[id]) || (isJ() && BUY_SFX_J[id]) || (isP() && BUY_SFX_P[id]) || (isR() && BUY_SFX_R[id]) || (isV() && BUY_SFX_V[id]) || (isF() && BUY_SFX_F[id]) || BUY_SFX[id] || BUY_SFX.more)(now0(), jitter()); }
+function sfxBuy(id) { if (!A.ctx) return; ((isD() && BUY_SFX_D[id]) || (isSea() && BUY_SFX_M[id]) || (isJ() && BUY_SFX_J[id]) || (isP() && BUY_SFX_P[id]) || (isR() && BUY_SFX_R[id]) || (isV() && BUY_SFX_V[id]) || (isF() && BUY_SFX_F[id]) || (isL() && BUY_SFX_L[id]) || BUY_SFX[id] || BUY_SFX.more)(now0(), jitter()); }
 const GOLD_POPS = [330, 392, 440, 523.25, 587.33];
 const sfx = {
   // neige qui se pose : un souffle feutré, grave, très court ; parfois un micro-craquement
@@ -1299,6 +1305,7 @@ const sfx = {
     if (isSea()) { bubble(t, rand(520, 980), Math.min(0.016, 0.007 + n * 0.0006) * rand(0.6, 1)); return; }
     if (isP()) { if (Math.random() < 0.3) tone(rand(2600, 3800), t, 0.07, Math.min(0.0016, 0.0006 + n * 0.00008) * rand(0.6, 1), 'sine', true, 0, 'sfx', 0.004); return; }
     if (isV()) { for (let k = 0; k < Math.min(3, 1 + (n >> 2)); k++) crackle(t + k * rand(0.01, 0.03), Math.min(0.012, 0.004 + n * 0.0006) * rand(0.5, 1)); return; }
+    if (isL()) { if (Math.random() < 0.5) tone(rand(1700, 2900), t, 0.09, Math.min(0.006, 0.002 + n * 0.0003), 'sine', true, 0, 'sfx', 0.002); return; }
     if (isF()) { if (Math.random() < 0.6) noise(t, rand(0.025, 0.05), Math.min(0.0012, 0.0004 + n * 0.00007) * rand(0.6, 1), 'bandpass', rand(3500, 6000), 0, 1.2, 1, 0.002); return; }
     if (isR()) { if (Math.random() < 0.55) plic(t, Math.min(0.006, 0.0025 + n * 0.0003) * rand(0.5, 1)); noise(t, rand(0.02, 0.04), Math.min(0.001, 0.0004 + n * 0.00006), 'bandpass', rand(3000, 5500), 0, 1, 1, 0.002); return; }
     if (isJ()) { if (Math.random() < 0.5) noise(t, rand(0.05, 0.09), Math.min(0.0008, 0.0003 + n * 0.00005) * rand(0.6, 1), 'bandpass', rand(1400, 2400), 0, 0.7, 1, 0.015); return; }
@@ -1477,7 +1484,7 @@ cvs.addEventListener('pointermove', e => {
 });
 function endDrag() {
   if (!G.drag) return;
-  G.drag = false; G.tx = 0; G.ty = 0; cvs.classList.remove('grab'); WH.px = WH.h = null; JW.px = null; JW.run = 0; RW.py = null; RW.run = 0;
+  G.drag = false; G.tx = 0; G.ty = 0; cvs.classList.remove('grab'); if (isL()) zgRelease(); WH.px = WH.h = null; JW.px = null; JW.run = 0; RW.py = null; RW.run = 0;
   if (isP()) magRelease();
   if (G.moved < 8 && performance.now() - G.down < 350) {
     if (isF()) fairTap(G.down / 1000); else { impulse(2.2); burstLift(0.06, storm ? stormMult() : 1); }
@@ -1642,6 +1649,11 @@ function objAnchor(id) {
     if (id === 'cloud') return { x: cloudX(0), y: cloudY(0) };
     const o = OBJ[id]; if (o && o.a !== undefined) return pAt(o.a, PR + (id === 'pond' || id === 'owl' ? 0.02 : 0.06) * o.s);
   }
+  if (isL()) {
+    if (LPOS[id]) return lunePos(id, id === 'church' || id === 'bigtree' ? 0.25 : 0.05);
+    if (id === 'moon') return { x: 0.41, y: -0.77 };
+    if (id === 'aurora') return { x: -0.2, y: -0.55 };
+  }
   if (isF()) {
     if (id === 'owl') return { x: OBJ.pond.x, y: baseY(OBJ.pond) - 0.03 };
     if (id === 'stars') return fBalloonPos(0);
@@ -1710,7 +1722,7 @@ function burst(x, y, n, gold, col) {
 }
 // un secret qui vit sur un élément du décor attend que cet élément soit là (la chouette dans le sapin ou le cactus,
 // le pingouin sur l'étang gelé, et tout ce qu'on découvre en tapant sur le bonhomme / son équivalent)
-const SECRET_DEP = { snow: { owl: ['tree'], penguin: ['snowman', 'pond'] }, desert: { owl: ['tree'], penguin: ['snowman'] }, sea: { penguin: ['snowman'] }, garden: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] }, planet: { penguin: ['snowman'], owl: ['pond'], igloo: ['moon'] }, paris: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] }, volcano: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] }, fair: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] } };
+const SECRET_DEP = { snow: { owl: ['tree'], penguin: ['snowman', 'pond'] }, desert: { owl: ['tree'], penguin: ['snowman'] }, sea: { penguin: ['snowman'] }, garden: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] }, planet: { penguin: ['snowman'], owl: ['pond'], igloo: ['moon'] }, paris: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] }, volcano: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] }, fair: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] }, lune: { penguin: ['snowman'], owl: ['pond'], stars: ['tree'] } };
 const depsOk = id => ((SECRET_DEP[THEME] || {})[id] || []).every(d => lv(d));
 function checkSecrets() {
   for (const it of SECRETS) if (!lv(it.id) && it.prog() >= it.need && depsOk(it.id)) {
@@ -1865,6 +1877,9 @@ function effectFly(text, cls, kind, from, sub) {
   const t = document.createElement('div'); t.className = 'fxt ' + (cls || ''); t.innerHTML = cy(text);
   if (sub) { const sm = document.createElement('small'); sm.textContent = sub; t.appendChild(sm); }
   document.body.appendChild(t);
+  // un texte long (« Tempête de météores ! ») ne doit jamais dépasser l'écran, même quand il grossit (×1,25)
+  const fitW = (W - 16) / 1.25; if (t.offsetWidth > fitW) { const k = fitW / t.offsetWidth, fs = parseFloat(getComputedStyle(t).fontSize), sm = t.querySelector('small');
+    t.style.fontSize = Math.max(16, fs * k) + 'px'; if (sm) sm.style.fontSize = Math.max(11, 16 * k) + 'px'; }
   if (kind === 'stay') {
     // le bonus reste là où on l'a attrapé, grossit, puis s'efface
     const w = t.offsetWidth, h = t.offsetHeight, x0 = clamp(from.x - w / 2, 8, W - w - 8), y0 = from.y - h / 2;
@@ -1894,7 +1909,7 @@ function effectFly(text, cls, kind, from, sub) {
 let JUSTDONE = false;
 // grande finale : la caméra montre l'objet final, puis toute la boule pendant un feu d'artifice doré
 function finaleShow() {
-  const o = OBJ.bigtree, a = { x: o.x, y: baseY(o) - 0.25 };
+  const o = OBJ.bigtree, a = isL() ? lunePos('bigtree', 0.3) : { x: o.x, y: baseY(o) - 0.25 };
   FINALE = 7.5; finT = 0; FXSHOW = 7.5; goldRush = Math.max(goldRush, 9);
   camFocus(a, 2.2); setTimeout(() => camFocus({ x: 0, y: -0.1 }, 4.8, null, 1.02), 2200);
   sfx.done(); burst(a.x, a.y - 0.15, 110, true); buzz([40, 60, 40, 60, 120]);
@@ -1908,7 +1923,7 @@ function finaleStep(dt) {
   if (finT <= 0) {
     finT = rand(0.22, 0.42);
     fwxLaunch(rand(-0.62, 0.62), rand(-0.78, -0.35), FW_TYPES[Math.floor(Math.random() * FW_TYPES.length)], FW_PAL[Math.floor(Math.random() * FW_PAL.length)]);
-    if (Math.random() < 0.35) { const o = OBJ.bigtree; RINGS.push({ x: o.x, y: baseY(o) - 0.2, t: T, pink: false }); }
+    if (Math.random() < 0.35 && !isL()) { const o = OBJ.bigtree; RINGS.push({ x: o.x, y: baseY(o) - 0.2, t: T, pink: false }); }
   }
 }
 // rayon de lumière et halo tournant derrière l'objet final pendant la finale
@@ -1991,7 +2006,7 @@ function resetGame() {
 function initWorld() {
   nF = 0; bins.fill(0); for (const k in capSnow) capSnow[k] = 0;
   folk.length = 0; smoke.length = 0; sparks.length = 0; floats.length = 0; shooting.length = 0; RINGS.length = 0; LANT.length = 0;
-  gift = null; nextGift = T + 25; goldRush = 0; freeStorm = 0; FINALE = 0; FXSHOW = 0; E = 0; storm = false; stormVis = 0; FLIP.t = -1; FLIP.cd = 0; CASC.t = 0; WH.v = 0; WH.on = false; JW.v = 0; JW.on = false; RW.v = 0; RW.on = false; ER.down = false; ER.p = 0; ER.t = 0; ER.m = 1; ER.cd = 0; RH.m = 1; RH.combo = 0; RH.active = 0; RH.pops.length = 0; VCF.p.length = 0; VCF.puffs.length = 0; DF.flash = 0; MAG.on = false; MAG.down = false; MAG.c = 0; POPS.length = 0;
+  gift = null; nextGift = T + 25; goldRush = 0; freeStorm = 0; FINALE = 0; FXSHOW = 0; E = 0; storm = false; stormVis = 0; FLIP.t = -1; FLIP.cd = 0; CASC.t = 0; WH.v = 0; WH.on = false; JW.v = 0; JW.on = false; RW.v = 0; RW.on = false; ER.down = false; ER.p = 0; ER.t = 0; ER.m = 1; ER.cd = 0; RH.m = 1; RH.combo = 0; RH.active = 0; RH.pops.length = 0; VCF.p.length = 0; VCF.puffs.length = 0; DF.flash = 0; ZG.on = false; ZG.t = 0; MAG.on = false; MAG.down = false; MAG.c = 0; POPS.length = 0;
   for (const k in popT) delete popT[k];
   for (const it of [...ONE_TIME, ...SECRETS]) if (lv(it.id)) popT[it.id] = -10;
   ['more', 'cloud', 'folk', 'gold'].forEach(id => popT[id] = -10);
@@ -2081,6 +2096,7 @@ function update(dt) {
   if (isR()) updateParis(dt, mult, frozen);
   if (isV()) updateVolcano(dt, mult, frozen);
   if (isF()) updateFair(dt, mult, frozen);
+  if (isL()) updateLune(dt, mult, frozen);
   if (isJ()) {
     const sw = JW.acc; JW.acc = 0;
     JW.v = clamp(JW.v + Math.min(sw, 1.2) * 0.36 - 0.18 * dt, 0, 1);
@@ -2104,8 +2120,8 @@ function update(dt) {
   }
 
   // épaisseur de neige au sol
-  const kG = 0.07 / (vPool() / NB) * (isD() ? 0.5 : isSea() ? 0 : isJ() ? 0.6 : isP() ? 0.2 : isR() ? 0.3 : isV() ? 0.32 : isF() ? 0.45 : 1), passes = isD() ? 12 : 4;
-  for (let i = 0; i < NB; i++) tmpT[i] = Math.min(isD() ? 0.09 : isJ() ? 0.1 : isP() ? 0.03 : isR() ? 0.032 : isV() ? 0.075 : isF() ? 0.085 : 0.16, 0.008 + bins[i] * kG);
+  const kG = 0.07 / (vPool() / NB) * (isD() ? 0.5 : isSea() ? 0 : isJ() ? 0.6 : isP() ? 0.2 : isR() ? 0.3 : isV() ? 0.32 : isF() ? 0.45 : isL() ? 0.4 : 1), passes = isD() ? 12 : 4;
+  for (let i = 0; i < NB; i++) tmpT[i] = Math.min(isD() ? 0.09 : isJ() ? 0.1 : isP() ? 0.03 : isR() ? 0.032 : isV() ? 0.075 : isF() ? 0.085 : isL() ? 0.06 : 0.16, 0.008 + bins[i] * kG);
   for (let pass = 0; pass < passes; pass++) {
     const wr = isP(); for (let i = 0; i < NB; i++) thick[i] = (tmpT[wr ? (i + NB - 1) % NB : Math.max(0, i - 1)] + tmpT[i] * 2 + tmpT[wr ? (i + 1) % NB : Math.min(NB - 1, i + 1)]) / 4;
     if (pass < passes - 1) for (let i = 0; i < NB; i++) tmpT[i] = thick[i];
@@ -2118,7 +2134,7 @@ function update(dt) {
   // physique des flocons
   const turb = (0.14 + 2.4 * Math.min(E, 1.5)) * (isD() ? 0.8 : 1);
   const ix = -G.aLx * 0.5 * dt, iy = -G.aLy * 0.5 * dt;
-  const drag = Math.exp(-(isJ() ? 1.9 : isR() ? 1.1 : isF() ? 1.7 : 1.5) * dt), grav = (isD() ? 0.42 : isJ() ? 0.17 : isR() ? 0.62 : isF() ? 0.22 : 0.3) * dt, flut = isJ() || isF() ? 1 : 0;
+  const drag = Math.exp(-(isJ() ? 1.9 : isR() ? 1.1 : isF() ? 1.7 : isL() ? 1.25 : 1.5) * dt), grav = (isD() ? 0.42 : isJ() ? 0.17 : isR() ? 0.62 : isF() ? 0.22 : isL() ? (ZG.on ? -0.17 : 0.11) : 0.3) * dt, flut = isJ() || isF() ? 1 : 0;
   let landed = 0, earned = 0, goldHit = 0;
   if (isP()) { const r = updatePlanet(dt, ix, iy, turb, frozen); landed = r.landed; earned = r.earned; goldHit = r.goldHit; }
   if (isSea() && !frozen) {
@@ -2254,11 +2270,11 @@ function update(dt) {
   musicStep(performance.now() / 1000);
   if (A.ctx && A.shake) {
     const now = A.ctx.currentTime;
-    A.shake.gain.setTargetAtTime((clamp((G.aL - 6) / 160, 0, 1) * 0.12 + Math.min(nF, 400) / 400 * 0.004 + (isSea() ? WH.v * 0.07 : 0)) * (isD() ? 0.45 : isJ() ? 0.35 : isP() ? 0.35 : isR() ? 0.5 : isV() ? 0.4 : isF() ? 0.45 : 1) + (isJ() ? JW.v * 0.05 : 0) + (isR() ? RW.v * 0.05 : 0), now, 0.06);
-    A.filt.frequency.setTargetAtTime((isD() ? 950 : isSea() ? 240 : isJ() ? 1300 : isP() ? 700 : isR() ? 2200 : isV() ? 1600 : isF() ? 2600 : 380) + Math.min(G.aL, 200) * (isD() ? 7 : isSea() ? 3 : 5) + WH.v * 500 + JW.v * 900 + RW.v * 1200, now, 0.08);
+    A.shake.gain.setTargetAtTime((clamp((G.aL - 6) / 160, 0, 1) * 0.12 + Math.min(nF, 400) / 400 * 0.004 + (isSea() ? WH.v * 0.07 : 0)) * (isD() ? 0.45 : isJ() ? 0.35 : isP() ? 0.35 : isR() ? 0.5 : isV() ? 0.4 : isF() ? 0.45 : isL() ? 0.35 : 1) + (isJ() ? JW.v * 0.05 : 0) + (isR() ? RW.v * 0.05 : 0), now, 0.06);
+    A.filt.frequency.setTargetAtTime((isD() ? 950 : isSea() ? 240 : isJ() ? 1300 : isP() ? 700 : isR() ? 2200 : isV() ? 1600 : isF() ? 2600 : isL() ? 3000 : 380) + Math.min(G.aL, 200) * (isD() ? 7 : isSea() ? 3 : 5) + WH.v * 500 + JW.v * 900 + RW.v * 1200, now, 0.08);
   }
 }
-const PLANE_PERIOD = 45, planeDur = () => isR() ? 17 : isF() ? 20 : isV() ? 11 : 7;
+const PLANE_PERIOD = 45, planeDur = () => isR() ? 17 : isF() ? 20 : isV() ? 11 : isL() ? 13 : 7;
 // décalages : un véhicule qu'on vient d'acheter passe tout de suite, puis reprend son rythme
 let PLANE_OFF = 0, SLEIGH_OFF = 0;
 const passNow = (period, base) => ((period - ((T + base) % period)) % period) - 0.4;
@@ -2276,7 +2292,7 @@ function dropSnow(x, y, totalValue, visCount, dt, dur, carryKey, vx) {
   while (c >= 1) { c -= 1; spawn(x + rand(-0.03, 0.03), y + rand(0, 0.03), vx * 0.25 + rand(-0.08, 0.08), rand(0.05, 0.25), w * mult, 1); }
   if (carryKey === 'p') planeCarry = c; else sleighCarry = c;
 }
-const SLEIGH_PERIOD = 32, sleighDur = () => isF() ? 17 : isV() ? 12 : 8;
+const SLEIGH_PERIOD = 32, sleighDur = () => isF() ? 17 : isV() ? 12 : isL() ? 14 : 8;
 function sleighPos() {
   const u = (((T + SLEIGH_OFF) % SLEIGH_PERIOD) + SLEIGH_PERIOD) % SLEIGH_PERIOD / sleighDur(); if (u >= 1) return null;
   return { u, x: -1.25 + 2.5 * u, y: -0.42 - 0.16 * Math.sin(u * Math.PI) };
@@ -2298,7 +2314,7 @@ function updateExtras(dt) {
   if (owned('plane')) {
     const p = planePos(), pass = Math.floor((T + 20 + PLANE_OFF) / PLANE_PERIOD);
     if (p) {
-      if (planeSnd !== pass) { planeSnd = pass; if (A.ctx) { const t = now0(); if (shelfOpen || isF()) {} else if (isV()) { [0.6, 0.85, 3.2, 3.42, 6.5].forEach((d, i) => LOOPS.push(tone(i % 2 ? 2300 : 1700, t + d, 0.11, 0.014, 'sine', true, i % 2 ? 1500 : 2500, 'sfx', 0.01))); } else if (isR()) { [1.2, 6.5, 11.5].forEach(d => LOOPS.push(noise(t + d, 0.7, 0.02, 'bandpass', 900, 500, 0.9, 1, 0.05))); } else if (isJ()) { LOOPS.push(noise(t, 3, 0.012, 'bandpass', 700, 1200, 0.6, 1, 1), noise(t + 3.5, 2.5, 0.01, 'bandpass', 900, 600, 0.6, 1, 1)); } else if (isD()) { LOOPS.push(noise(t, 1.2, 0.03, 'lowpass', 520, 300, 0.7, 1, 0.3), noise(t + 3, 1.0, 0.025, 'lowpass', 480, 300, 0.7, 1, 0.3)); } else if (isSea()) { LOOPS.push(tone(180, t + 1, 2.6, 0.03, 'sine', true, 290, 'sfx', 0.6), tone(260, t + 3.4, 2.2, 0.022, 'sine', true, 170, 'sfx', 0.6)); } else LOOPS.push(tone(92, t, planeDur(), 0.009, 'triangle', false, 72, 'sfx', 1.8), noise(t, planeDur(), 0.008, 'lowpass', 380, 240, 0.7, 1, 1.8)); } }
+      if (planeSnd !== pass) { planeSnd = pass; if (A.ctx) { const t = now0(); if (shelfOpen || isF()) {} else if (isL()) { [1, 1.25, 4.5, 4.75, 8].forEach(d => LOOPS.push(tone(1568, t + d, 0.07, 0.01, 'sine', true, 1568, 'sfx', 0.004))); } else if (isV()) { [0.6, 0.85, 3.2, 3.42, 6.5].forEach((d, i) => LOOPS.push(tone(i % 2 ? 2300 : 1700, t + d, 0.11, 0.014, 'sine', true, i % 2 ? 1500 : 2500, 'sfx', 0.01))); } else if (isR()) { [1.2, 6.5, 11.5].forEach(d => LOOPS.push(noise(t + d, 0.7, 0.02, 'bandpass', 900, 500, 0.9, 1, 0.05))); } else if (isJ()) { LOOPS.push(noise(t, 3, 0.012, 'bandpass', 700, 1200, 0.6, 1, 1), noise(t + 3.5, 2.5, 0.01, 'bandpass', 900, 600, 0.6, 1, 1)); } else if (isD()) { LOOPS.push(noise(t, 1.2, 0.03, 'lowpass', 520, 300, 0.7, 1, 0.3), noise(t + 3, 1.0, 0.025, 'lowpass', 480, 300, 0.7, 1, 0.3)); } else if (isSea()) { LOOPS.push(tone(180, t + 1, 2.6, 0.03, 'sine', true, 290, 'sfx', 0.6), tone(260, t + 3.4, 2.2, 0.022, 'sine', true, 170, 'sfx', 0.6)); } else LOOPS.push(tone(92, t, planeDur(), 0.009, 'triangle', false, 72, 'sfx', 1.8), noise(t, planeDur(), 0.008, 'lowpass', 380, 240, 0.7, 1, 1.8)); } }
       if (Math.abs(p.x) < 0.7) { dropSnow(p.x + 0.02, p.y + 0.05, poolSize() * 0.5, 140, dt, planeDur() * 1.4 / 2.6, 'p', -2.6 / planeDur()); }
     }
   }
@@ -2308,7 +2324,8 @@ function updateExtras(dt) {
     if (p) {
       if (sleighSnd !== pass) { sleighSnd = pass; if (A.ctx && !shelfOpen) { const t = now0(), d = sleighDur();
         if (isV()) LOOPS.push(tone(96, t, d, 0.01, 'sawtooth', false, 78, 'sfx', 1.6), noise(t, d, 0.009, 'lowpass', 420, 260, 0.7, 1, 1.6));
-        else if (isF()) LOOPS.push(tone(70, t, d, 0.008, 'triangle', false, 64, 'sfx', 2.5)); } }
+        else if (isF()) LOOPS.push(tone(70, t, d, 0.008, 'triangle', false, 64, 'sfx', 2.5));
+        else if (isL()) LOOPS.push(tone(84, t, d, 0.009, 'sawtooth', false, 70, 'sfx', 2), noise(t, d, 0.008, 'lowpass', 600, 300, 0.7, 1, 2)); } }
       if (Math.abs(p.x) < 0.75) dropSnow(p.x - 0.03, p.y + 0.03, poolSize() * 1.0, 200, dt, sleighDur() * 1.5 / 2.5, 's', 2.5 / sleighDur());
       if (Math.random() < dt * 25) sparks.push({ x: p.x - 0.06, y: p.y + 0.01, vx: rand(-0.05, 0.05), vy: rand(0, 0.08), life: rand(0.5, 1), t: 0, g: true });
       if (p.u > 0.45 && sleighPass !== pass && Math.abs(p.x) < 0.5) { sleighPass = pass; if (!gift) spawnGift(p.x, p.y + 0.04); }
@@ -2317,13 +2334,13 @@ function updateExtras(dt) {
   // feu d'artifice pendant les tempêtes
   // lanternes célestes (désert) ou méduses (fond marin) : elles s'envolent pendant les tempêtes
   for (let i = POPS.length - 1; i >= 0; i--) { POPS[i].t += dt; if (POPS[i].t > 0.5) POPS.splice(i, 1); }
-  if (THEME !== 'snow' && !isP() && !isR() && !isV() && !isF()) {
+  if (THEME !== 'snow' && !isP() && !isR() && !isV() && !isF() && !isL()) {
     if (owned('fireworks') && (storm || FXSHOW > 0)) { lanT -= dt; if (lanT <= 0) { lanT = rand(0.35, 0.7); LANT.push({ x: rand(-0.6, 0.6), y: rand(0.22, 0.36), vy: -rand(0.12, 0.2), t: 0, ph: rand(0, 6.28) }); if (A.ctx && Math.random() < 0.4) whoosh(now0(), 0.7, 0.012, 500, 1400); } }
     for (let i = LANT.length - 1; i >= 0; i--) { const l = LANT[i]; l.t += dt; l.y += l.vy * dt; l.x += Math.sin(T * 0.8 + l.ph) * 0.02 * dt; if (l.y < -0.92 || l.t > 10) LANT.splice(i, 1); }
   }
   if (FXSHOW > 0) FXSHOW -= dt;
   finaleStep(dt);
-  if (owned('fireworks') && (storm || FXSHOW > 0) && (THEME === 'snow' || isP() || isR() || isF())) fwxShow(dt, FXSHOW > 0 ? 1.4 : 1);
+  if (owned('fireworks') && (storm || FXSHOW > 0) && (THEME === 'snow' || isP() || isR() || isF() || isL() || isD() || isJ())) fwxShow(dt, FXSHOW > 0 ? 1.4 : 1);
   fwxStep(dt);
   // étoiles filantes
   if (owned('stars')) {
@@ -2919,6 +2936,8 @@ const SPR_ICON = {
     reindeer: 'n_renne', church: 'n_chapelle', market: 'n_marche', train: 'n_train_loco', moon: 'n_lune', aurora: 'i_n_aurore', sleigh: 'n_traineau',
     fireworks: 'i_n_feu', bigtree: 'n_grand_sapin', more: 'i_n_neige', cloud: 'n_nuage', folk: 'n_habitant', gold: 'i_n_or',
     bear: 'n_ours', penguin: 'n_pingouin', igloo: 'n_igloo', owl: 'n_hibou' },
+  // base lunaire : les objets ont des vignettes 3D (moon3d.js) ; seuls les effets du ciel ont une illustration
+  lune: { aurora: 'i_l_nebuleuse', fireworks: 'i_l_feu', stars: 'i_l_etoiles', more: 'i_l_poussiere', gold: 'i_l_or' },
 };
 // ---- illustrations de l'île volcanique et de la fête foraine ----
 const SPF = (n, k) => Array.from({ length: k }, (_, i) => SP + n + '_' + (i + 1) + '.webp');
@@ -3215,6 +3234,7 @@ function drawObj(id) {
   if (isR()) return drawObjR(id);
   if (isV()) return drawObjV(id);
   if (isF()) return drawObjF(id);
+  if (isL()) return drawObjL(id);
   if (isP()) return drawObjP(id);
   if (!owned(id)) return; const o = OBJ[id];
   withPop(id, () => {
@@ -3239,9 +3259,10 @@ const THEMES = {
   paris:  { id: 'paris',  key: 'tinyglobe_paris_v1' },
   volcano: { id: 'volcano', key: 'tinyglobe_volcano_v1' },
   fair:   { id: 'fair',   key: 'tinyglobe_fair_v1' },
+  lune:   { id: 'lune',   key: 'tinyglobe_lune_v1' },
 };
-const ORDER = ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano', 'fair'];
-const SNAME = { snow: (ZH ? "冬日村庄" : 'Village d’hiver'), desert: (ZH ? "沙漠" : 'Désert'), sea: (ZH ? "海底世界" : 'Fond marin'), garden: (ZH ? "日式庭园" : 'Jardin japonais'), planet: (ZH ? "小小星球" : 'Petite planète'), paris: (ZH ? "雨中巴黎" : 'Paris sous la pluie'), volcano: (ZH ? "火山岛" : 'L’île volcanique') , fair: (ZH ? "夜间游乐场" : 'Fête foraine') };
+const ORDER = ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano', 'fair', 'lune'];
+const SNAME = { snow: (ZH ? "冬日村庄" : 'Village d’hiver'), desert: (ZH ? "沙漠" : 'Désert'), sea: (ZH ? "海底世界" : 'Fond marin'), garden: (ZH ? "日式庭园" : 'Jardin japonais'), planet: (ZH ? "小小星球" : 'Petite planète'), paris: (ZH ? "雨中巴黎" : 'Paris sous la pluie'), volcano: (ZH ? "火山岛" : 'L’île volcanique') , fair: (ZH ? "夜间游乐场" : 'Fête foraine') , lune: (ZH ? "月球基地" : 'Base lunaire') };
 const TXT = {
   snow: {
     rest: (ZH ? "自动降雪" : 'neige au repos'), more: n => (ZH ? `水晶球里 +${n} 片雪花` : `+${n} flocons dans la boule`), cloudNew: k => (ZH ? `第 ${k} 朵云` : `Un ${k}e nuage`), cloudKick: (ZH ? "新的云朵！" : 'Un nouveau nuage !'), cloudBig: (ZH ? "云朵 ×1.5" : 'Nuages ×1,5'),
@@ -3306,7 +3327,15 @@ const TXT = {
     rain: (ZH ? "彩纸雨！" : 'Pluie de confettis !'), gold: (ZH ? "金色彩纸！" : 'Confettis d’or !'), goldLab: (ZH ? "金色彩纸" : 'Confettis d’or'), stormIdle: (ZH ? "用力摇，掀起一场彩纸风暴" : 'Secoue fort pour lancer une tempête de confettis'), stormOn: m => (ZH ? `彩纸风暴！彩纸 ×${m}` : `Tempête ! confettis ×${m}`), stormFree: m => (ZH ? `免费风暴 ×${m}` : `Tempête gratuite ×${m}`),
     settle: (ZH ? "看彩纸飘落……<small>每片落地的彩纸都能带来 ❄</small>" : 'Regarde les confettis tomber…<small>chaque confetti posé te rapporte ❄</small>'), away: g => (ZH ? `你不在的时候，彩纸为你赚了 ${g} ❄` : `Pendant ton absence, les confettis t'ont rapporté ${g} ❄`),
     done: (d, t) => (ZH ? `用时 ${d} 完成游乐场，共收集 ${t} 片彩纸。` : `Fête foraine complète en ${d}, avec ${t} confettis récoltés au total.`), tab: (ZH ? "游乐场" : 'Fête'), tip: (ZH ? "跟着节拍轻点水晶球" : 'Tapote la boule en rythme'), empty: (ZH ? "这里已经全部建好了。看看你的收藏吧。" : 'Tout est construit ici. Regarde ta collection.'),
+  },  lune: {
+    rest: (ZH ? "自动星尘" : 'poussière au repos'), more: n => (ZH ? `水晶球里 +${n} 粒星尘` : `+${n} grains de poussière dans la boule`), cloudNew: k => (ZH ? `第 ${k} 颗彗星` : `Une ${k}e comète`), cloudKick: (ZH ? "新的彗星！" : 'Une nouvelle comète !'), cloudBig: (ZH ? "彗星 ×1.5" : 'Comètes ×1,5'),
+    cloudDesc: (ZH ? "彗星洒下星尘的速度提升 1.5 倍。" : 'Les comètes sèment leur poussière 1,5 fois plus vite.'), cloud2: k => (ZH ? `第 ${k} 颗彗星来了，星尘 ×1.5` : `une ${k}e comète arrive, poussière des comètes ×1,5`), cloudPlus: (ZH ? "彗星 +1" : 'Comète +1'),
+    stormShort: (ZH ? "流星风暴" : 'Tempête de météores'), unit1: (ZH ? "星尘" : 'grain'),
+    rain: (ZH ? "星尘雨！" : 'Pluie d’étoiles !'), gold: (ZH ? "金色星尘！" : 'Poussière d’or !'), goldLab: (ZH ? "金色星尘" : 'Poussière d’or'), stormIdle: (ZH ? "用力摇，掀起一场流星风暴" : 'Secoue fort pour lancer une tempête de météores'), stormOn: m => (ZH ? `流星风暴！星尘 ×${m}` : `Tempête ! poussière ×${m}`), stormFree: m => (ZH ? `免费风暴 ×${m}` : `Tempête gratuite ×${m}`),
+    settle: (ZH ? "看星尘慢慢落下……<small>每粒落地的星尘都能带来 ❄</small>" : 'Regarde la poussière retomber doucement…<small>chaque grain posé te rapporte ❄</small>'), away: g => (ZH ? `你不在的时候，星尘为你赚了 ${g} ❄` : `Pendant ton absence, la poussière t'a rapporté ${g} ❄`),
+    done: (d, t) => (ZH ? `用时 ${d} 完成月球基地，共收集 ${t} 粒星尘。` : `Base lunaire complète en ${d}, avec ${t} grains récoltés au total.`), tab: (ZH ? "月球" : 'Lune'), tip: (ZH ? "按住水晶球不动，让星尘飘起来" : 'Garde le doigt appuyé pour faire flotter la poussière'), empty: (ZH ? "这里已经全部建好了。看看你的收藏吧。" : 'Tout est construit ici. Regarde ta collection.'),
   },
+
 };
 // [nom long, nom court, effet, phrase de l'annonce]
 const DITEMS = {
@@ -3344,15 +3373,15 @@ let BASE = null;
 function applyTheme() {
   TH = THEMES[THEME]; TX = TXT[THEME];
   if (!BASE) { BASE = { obj: JSON.parse(JSON.stringify(OBJ)) }; [...ITEMS, ...SECRETS].forEach(it => BASE[it.id] = [it.nm, SN[it.id], it.ds, REVEAL_TXT[it.id]]); }
-  [...ITEMS, ...SECRETS].forEach(it => { const v = (isD() && DITEMS[it.id]) || (isSea() && MITEMS[it.id]) || (isJ() && JITEMS[it.id]) || (isP() && PITEMS[it.id]) || (isR() && RITEMS[it.id]) || (isV() && VITEMS[it.id]) || (isF() && FITEMS[it.id]) || BASE[it.id]; it.nm = v[0]; SN[it.id] = v[1]; it.ds = v[2]; REVEAL_TXT[it.id] = v[3]; });
-  for (const k in OBJ) Object.assign(OBJ[k], BASE.obj[k], isD() ? (OBJ_D[k] || {}) : isSea() ? (OBJ_M[k] || {}) : isJ() ? (OBJ_J[k] || {}) : isP() ? (OBJ_P[k] || {}) : isR() ? (OBJ_R[k] || {}) : isV() ? (OBJ_V[k] || {}) : isF() ? (OBJ_F[k] || {}) : (OBJ_N[k] || {}));
-  document.body.classList.toggle('th-desert', isD()); document.body.classList.toggle('th-sea', isSea()); document.body.classList.toggle('th-garden', isJ()); document.body.classList.toggle('th-planet', isP()); document.body.classList.toggle('th-paris', isR()); document.body.classList.toggle('th-volcano', isV()); document.body.classList.toggle('th-fair', isF());
+  [...ITEMS, ...SECRETS].forEach(it => { const v = (isD() && DITEMS[it.id]) || (isSea() && MITEMS[it.id]) || (isJ() && JITEMS[it.id]) || (isP() && PITEMS[it.id]) || (isR() && RITEMS[it.id]) || (isV() && VITEMS[it.id]) || (isF() && FITEMS[it.id]) || (isL() && LITEMS[it.id]) || BASE[it.id]; it.nm = v[0]; SN[it.id] = v[1]; it.ds = v[2]; REVEAL_TXT[it.id] = v[3]; });
+  for (const k in OBJ) Object.assign(OBJ[k], BASE.obj[k], isD() ? (OBJ_D[k] || {}) : isSea() ? (OBJ_M[k] || {}) : isJ() ? (OBJ_J[k] || {}) : isP() ? (OBJ_P[k] || {}) : isR() ? (OBJ_R[k] || {}) : isV() ? (OBJ_V[k] || {}) : isF() ? (OBJ_F[k] || {}) : isL() ? (OBJ_L[k] || {}) : (OBJ_N[k] || {}));
+  document.body.classList.toggle('th-desert', isD()); document.body.classList.toggle('th-sea', isSea()); document.body.classList.toggle('th-garden', isJ()); document.body.classList.toggle('th-planet', isP()); document.body.classList.toggle('th-paris', isR()); document.body.classList.toggle('th-volcano', isV()); document.body.classList.toggle('th-fair', isF()); document.body.classList.toggle('th-lune', isL());
   $('#cur .coin use').setAttribute('href', CURSYM());
   const tv = document.querySelector('.tab[data-tab=village]'); if (tv && tv.firstChild) tv.firstChild.nodeValue = TX.tab;
   const tip = document.querySelector('.sp-tip'); if (tip) tip.textContent = TX.tip;
-  SPR_P = isD() ? SPR_SAND : isSea() ? SPR_BUB : isJ() ? SPR_PETAL : isP() ? SPR_DUST : isR() ? SPR_DROP : isV() ? SPR_EMBER : isF() ? SPR_CONF : SPR_SNOW;
-  TSTEPS = isD() ? TSTEPS_D : isSea() ? TSTEPS_M : isJ() ? TSTEPS_J : isP() ? TSTEPS_P : isR() ? TSTEPS_R : isV() ? TSTEPS_V : isF() ? TSTEPS_F : TSTEPS_S;
-  WH.v = 0; WH.on = false; JW.v = 0; JW.on = false; RW.v = 0; RW.on = false; ER.down = false; ER.p = 0; ER.t = 0; ER.m = 1; ER.cd = 0; RH.m = 1; RH.combo = 0; RH.active = 0; RH.pops.length = 0; VCF.p.length = 0; VCF.puffs.length = 0; DF.flash = 0; MAG.on = false; MAG.down = false; MAG.c = 0;
+  SPR_P = isD() ? SPR_SAND : isSea() ? SPR_BUB : isJ() ? SPR_PETAL : isP() ? SPR_DUST : isR() ? SPR_DROP : isV() ? SPR_EMBER : isF() ? SPR_CONF : isL() ? SPR_MDUST : SPR_SNOW;
+  TSTEPS = isD() ? TSTEPS_D : isSea() ? TSTEPS_M : isJ() ? TSTEPS_J : isP() ? TSTEPS_P : isR() ? TSTEPS_R : isV() ? TSTEPS_V : isF() ? TSTEPS_F : isL() ? TSTEPS_L : TSTEPS_S;
+  WH.v = 0; WH.on = false; JW.v = 0; JW.on = false; RW.v = 0; RW.on = false; ER.down = false; ER.p = 0; ER.t = 0; ER.m = 1; ER.cd = 0; RH.m = 1; RH.combo = 0; RH.active = 0; RH.pops.length = 0; VCF.p.length = 0; VCF.puffs.length = 0; DF.flash = 0; ZG.on = false; ZG.t = 0; MAG.on = false; MAG.down = false; MAG.c = 0;
   preloadSprites();
   if (A.filt) A.filt.Q.value = isD() ? 0.6 : 0.8;
 }
@@ -3373,7 +3402,7 @@ function switchTheme(id) {
    ===================================================================== */
 const SKEY = 'tinyglobe_shelf_v1', IKEY = 'tinyglobe_img_', IMGC = {};
 let SH = { cur: 'snow', g: {} };
-const SROWS = [['snow', 'desert', 'sea'], ['garden', 'planet', 'paris'], ['volcano', 'fair', 'x9']];
+const SROWS = [['snow', 'desert', 'sea'], ['garden', 'planet', 'paris'], ['volcano', 'fair', 'lune']];
 function loadShelf() { try { const d = JSON.parse(localStorage.getItem(SKEY) || 'null'); if (d && d.g) SH = Object.assign({ cur: 'snow', g: {} }, d); } catch (e) {} }
 function saveShelf() { try { localStorage.setItem(SKEY, JSON.stringify(SH)); } catch (e) {} }
 const gOf = id => SH.g[id] || (SH.g[id] = { done: false, stars: 0, time: 0, started: false, prog: 0, of: 0 });
@@ -3401,7 +3430,7 @@ const starsHTML = n => '<span class="stars">' + [0, 1, 2].map(i => `<em class="$
 function slotHTML(id, force) {
   const st = force || slotState(id), real = !!THEMES[id], g = real ? gOf(id) : null;
   const img = real && (st === 'cur' || st === 'done' || st === 'started') ? imgOf(id) : '';
-  const tint = { snow: 'sil-snow', desert: 'sil-desert', sea: 'sil-sea', garden: 'sil-garden', planet: 'sil-planet', paris: 'sil-paris', volcano: 'sil-volcano', fair: 'sil-fair' }[id] || 'sil-none';
+  const tint = { snow: 'sil-snow', desert: 'sil-desert', sea: 'sil-sea', garden: 'sil-garden', planet: 'sil-planet', paris: 'sil-paris', volcano: 'sil-volcano', fair: 'sil-fair', lune: 'sil-lune' }[id] || 'sil-none';
   const globe = img ? `<img src="${img}" alt="">` : `<span class="sl-sil ${tint}"><i>${st === 'lock' || st === 'soon' ? '?' : ''}</i></span>`;
   const hidden = st === 'lock' || st === 'soon' || st === 'new' || (real && g.named === false);
   const name = hidden ? '???' : SNAME[id];
@@ -3449,7 +3478,7 @@ function flyGlobe(el, from, to, dur, keep) {
   });
 }
 function dustAt(slot) {
-  const r = slot.querySelector('.sl-globe').getBoundingClientRect(), sh = $('#shelf'), col = THEME === 'desert' ? 'rgba(246,214,160,.9)' : THEME === 'sea' ? 'rgba(190,240,255,.9)' : THEME === 'garden' ? 'rgba(255,200,220,.9)' : THEME === 'planet' ? 'rgba(210,190,255,.9)' : THEME === 'paris' ? 'rgba(200,222,255,.9)' : THEME === 'volcano' ? 'rgba(255,190,120,.9)' : THEME === 'fair' ? 'rgba(255,190,230,.9)' : 'rgba(240,246,255,.9)';
+  const r = slot.querySelector('.sl-globe').getBoundingClientRect(), sh = $('#shelf'), col = THEME === 'desert' ? 'rgba(246,214,160,.9)' : THEME === 'sea' ? 'rgba(190,240,255,.9)' : THEME === 'garden' ? 'rgba(255,200,220,.9)' : THEME === 'planet' ? 'rgba(210,190,255,.9)' : THEME === 'paris' ? 'rgba(200,222,255,.9)' : THEME === 'volcano' ? 'rgba(255,190,120,.9)' : THEME === 'fair' ? 'rgba(255,190,230,.9)' : THEME === 'lune' ? 'rgba(210,220,255,.9)' : 'rgba(240,246,255,.9)';
   for (let k = 0; k < 16; k++) {
     const d = document.createElement('i'); d.className = 'dust'; const a = Math.PI + Math.random() * Math.PI;
     d.style.cssText = `left:${r.left + r.width / 2 + (Math.random() - 0.5) * r.width * 0.5}px;top:${r.bottom - 4}px;background:${col};--dx:${Math.cos(a) * (24 + Math.random() * 46)}px;--dy:${Math.sin(a) * (8 + Math.random() * 22)}px`;
@@ -6200,6 +6229,201 @@ const ICON_SPECS_F = () => {
   });
 };
 
+// ===================== BASE LUNAIRE (9e boule) : la scène intérieure est en vraie 3D =====================
+// Le décor, les objets et les promeneurs sont rendus par Three.js (moon3d.js, chargé seulement ici) dans une toile à part,
+// posée dans la boule comme une image ; la poussière d'étoiles, les cadeaux et les effets restent en 2D par-dessus.
+const isL = () => THEME === 'lune';
+// positions à l'écran des objets 3D (vue de face, boule immobile) : servent aux tapes et aux mouvements de caméra
+const LPOS = { tree: [0.4, 0.06], house: [-0.49, -0.09], lamp: [0.02, 0], snowman: [0.14, 0.31], pond: [0.74, 0.35], house2: [0.45, -0.01], reindeer: [-0.49, 0.32], church: [-0.16, -0.26],
+  market: [0.87, 0.07], train: [0, -0.23], bigtree: [0.04, -0.26], penguin: [0.4, 0.4], owl: [0.74, 0.34], igloo: [-0.86, 0.22], bear: [-0.05, 0.03] };
+const OBJ_L = Object.fromEntries(Object.entries(LPOS).map(([k, [x]]) => [k, { x, row: 'f', s: 1 }]));
+const LITEMS = {
+  tree: [(ZH ? "一台抛物面天线" : 'La parabole'), (ZH ? "天线" : 'Parabole'), (ZH ? "自动星尘 +0.5/秒" : 'Poussière au repos +0,5/s'), (ZH ? "即使你不摇，它也会从星空接收星尘。" : 'Elle capte la poussière d’étoiles toute seule, même quand tu ne secoues pas.')],
+  house: [(ZH ? "居住穹顶" : 'Le dôme habitat'), (ZH ? "穹顶" : 'Dôme'), (ZH ? "星尘价值 ×1.25" : 'Valeur de la poussière ×1,25'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  lamp: [(ZH ? "基地灯塔" : 'Le phare de la base'), (ZH ? "灯塔" : 'Phare'), (ZH ? "自动星尘 +1/秒" : 'Poussière au repos +1/s'), (ZH ? "自己飘落的星尘更多了。" : 'Encore plus de poussière qui tombe toute seule.')],
+  snowman: [(ZH ? "一位宇航员" : 'Une astronaute'), (ZH ? "宇航员" : 'Astronaute'), (ZH ? "星尘价值 ×1.25" : 'Valeur de la poussière ×1,25'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  pond: [(ZH ? "发光的陨石坑" : 'Le cratère lumineux'), (ZH ? "陨石坑" : 'Cratère'), (ZH ? "坑底发光 · +3/秒" : 'Il brille au fond · +3/s'), (ZH ? "坑底的光吸引来更多星尘。" : 'La lueur au fond du cratère attire encore plus de poussière.')],
+  plane: [(ZH ? "一颗卫星" : 'Le satellite'), (ZH ? "卫星" : 'Satellite'), (ZH ? "飞过时洒下星尘" : 'Passe et sème de la poussière'), (ZH ? "它定期飞过，洒下一大片星尘！" : 'Il passe régulièrement et sème une traînée de poussière !')],
+  house2: [(ZH ? "月球温室" : 'La serre lunaire'), (ZH ? "温室" : 'Serre'), (ZH ? "星尘价值 ×1.5" : 'Valeur de la poussière ×1,5'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  reindeer: [(ZH ? "月球车" : 'Le rover'), (ZH ? "月球车" : 'Rover'), (ZH ? "到处巡逻 · +6/秒" : 'Il patrouille · +6/s'), (ZH ? "它在基地里来回行驶，扬起更多星尘。" : 'Il fait des allers-retours dans la base et soulève encore plus de poussière.')],
+  church: [(ZH ? "发射塔" : 'La tour de lancement'), (ZH ? "发射塔" : 'Tour de lancement'), (ZH ? "风暴变为 ×3" : 'Les tempêtes passent à ×3'), (ZH ? "用力摇：风暴收益从 ×2 变为 ×3。" : 'Secoue fort : tes tempêtes rapportent ×3 au lieu de ×2.')],
+  market: [(ZH ? "货运舱" : 'Le module cargo'), (ZH ? "货运舱" : 'Module cargo'), (ZH ? "星尘价值 ×1.5" : 'Valeur de la poussière ×1,5'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  train: [(ZH ? "单轨列车" : 'Le monorail'), (ZH ? "单轨列车" : 'Monorail'), (ZH ? "自动星尘 +12/秒" : 'Poussière au repos +12/s'), (ZH ? "列车绕着基地转圈，星尘落得更多了。" : 'Le monorail fait le tour de la base, et la poussière tombe encore plus.')],
+  moon: [(ZH ? "地球升起" : 'Le lever de Terre'), (ZH ? "地球" : 'La Terre'), (ZH ? "星尘价值 ×1.25" : 'Valeur de la poussière ×1,25'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  aurora: [(ZH ? "星云" : 'La nébuleuse'), (ZH ? "星云" : 'Nébuleuse'), (ZH ? "星尘价值 ×1.5" : 'Valeur de la poussière ×1,5'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  sleigh: [(ZH ? "航天飞机" : 'La navette'), (ZH ? "航天飞机" : 'Navette'), (ZH ? "大量星尘和礼物 · +20/秒" : 'Pluie de poussière et cadeaux · +20/s'), (ZH ? "它洒下大片星尘……还有礼物！" : 'Elle déverse des pluies de poussière… et des cadeaux !')],
+  fireworks: [(ZH ? "太空烟花" : 'Feu d’artifice spatial'), (ZH ? "烟花" : 'Feu d’artifice'), (ZH ? "风暴 ×4，夜空被点亮" : 'Tempêtes ×4, et l’espace s’illumine'), (ZH ? "风暴收益 ×4，星空被点亮！" : 'Tes tempêtes rapportent ×4. Et l’espace s’illumine !')],
+  bigtree: [(ZH ? "巨型火箭" : 'La grande fusée'), (ZH ? "火箭" : 'Fusée'), (ZH ? "水晶球的终章" : 'La finale de la boule'), (ZH ? "你的月球基地完成了。准备发射！" : 'Ta base lunaire est complète. Prête au décollage !')],
+  more: [(ZH ? "更多星尘" : 'Plus de poussière'), (ZH ? "更多星尘" : 'Plus de poussière'), '', (ZH ? "水晶球里的星尘更多：每次摇晃收益更高。" : 'Plus de poussière dans ta boule : chaque secousse rapporte plus.')],
+  cloud: [(ZH ? "一颗彗星" : 'Une comète'), (ZH ? "彗星" : 'Comète'), '', (ZH ? "即使你不玩，它的尾巴也会洒下星尘。" : 'Sa queue sème de la poussière toute seule, même quand tu ne joues pas.')],
+  folk: [(ZH ? "一位宇航员" : 'Un astronaute'), (ZH ? "宇航员" : 'Astronaute'), (ZH ? "他抛撒星尘 · +3/秒" : 'Il relance la poussière · +3/s'), (ZH ? "他在月面上蹦蹦跳跳，把星尘抛向空中。" : 'Il fait des bonds sur la Lune et relance la poussière en l’air.')],
+  gold: [(ZH ? "金色星尘" : 'Poussière d’or'), (ZH ? "金色星尘" : 'Poussière d’or'), (ZH ? "金色星尘 +2%（×10）" : '+2 % de poussière d’or (×10)'), (ZH ? "部分星尘会变成金色：价值 10 倍！" : 'Certains grains deviennent dorés : ils valent 10 fois plus !')],
+  bear: [(ZH ? "月兔" : 'Le lapin de Lune'), (ZH ? "月兔" : 'Lapin de Lune'), (ZH ? "星尘价值 ×1.25" : 'Valeur de la poussière ×1,25'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  stars: [(ZH ? "流星雨" : 'La pluie d’étoiles filantes'), (ZH ? "流星" : 'Étoiles filantes'), (ZH ? "星尘价值 ×1.25" : 'Valeur de la poussière ×1,25'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  penguin: [(ZH ? "一个小机器人" : 'Un petit robot'), (ZH ? "机器人" : 'Robot'), (ZH ? "星尘价值 ×1.15" : 'Valeur de la poussière ×1,15'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+  igloo: [(ZH ? "一面旗帜" : 'Le drapeau'), (ZH ? "旗帜" : 'Drapeau'), (ZH ? "自动星尘 +10/秒" : 'Poussière au repos +10/s'), (ZH ? "自己飘落的星尘更多了。" : 'Encore plus de poussière qui tombe toute seule.')],
+  owl: [(ZH ? "陨石坑里的外星人" : 'L’extraterrestre du cratère'), (ZH ? "外星人" : 'Extraterrestre'), (ZH ? "星尘价值 ×1.15" : 'Valeur de la poussière ×1,15'), (ZH ? "每粒落地的星尘都更值钱。" : 'Chaque grain de poussière qui se pose te rapporte plus.')],
+};
+// bips et nappes de station spatiale
+const LS = [261.63, 311.13, 349.23, 392, 466.16, 523.25, 622.25, 698.46, 783.99];
+function bleep(t, f, vol = 0.03, d = 0.12) { tone(f, t, d, vol, 'sine', true, f * 1.01, 'sfx', 0.004); tone(f * 2, t + 0.02, d * 0.6, vol * 0.3, 'triangle', true, 0, 'sfx', 0.004); }
+const BUY_SFX_L = {
+  tree(t, j) { [0, 3, 5].forEach((n, i) => bleep(t + i * 0.08, LS[n] * 2 * j)); },
+  house(t, j) { pad(t, [LS[0] * j, LS[3] * j], 0.03, 1.4); bleep(t + 0.3, LS[5] * 2 * j); },
+  lamp(t, j) { shimmer(t, 6, 0.012); bleep(t + 0.15, LS[4] * 2 * j); },
+  bigtree(t, j) { pad(t, [LS[0] / 2, LS[0], LS[3], LS[5]], 0.04, 3); [0, 3, 5, 8, 5, 8].forEach((n, i) => bleep(t + 0.3 + i * 0.14, LS[n] * 2 * j, 0.035)); shimmer(t + 1.2, 12, 0.014); },
+  more(t, j) { noise(t, 0.5, 0.03, 'highpass', 4000, 0, 0.7, 1, 0.02); bleep(t + 0.25, LS[4] * 2 * j); },
+  cloud(t, j) { tone(300 * j, t, 0.6, 0.03, 'sine', true, 900 * j); noise(t + 0.3, 0.9, 0.02, 'highpass', 5000, 0, 0.6, 1, 0.1); },
+  folk(t, j) { bleep(t, LS[3] * 2 * j); bleep(t + 0.12, LS[5] * 2 * j); },
+};
+
+// ---- « Apesanteur » : doigt appuyé sans bouger → la gravité se coupe, la poussière flotte et prend de la valeur ----
+const ZG = { on: false, t: 0, m: 1, warned: false, cd: 0, carry: 0, lost: 0 };
+// équilibrage (v. 2026-11-29, réglé par le joueur) : ×3 au plus, atteint en 4 s ; seuls les grains soulevés par l'apesanteur profitent
+// du multiplicateur ; cumul avec la tempête plafonné à ×7 en tout ; 33 % de la poussière posée se soulève par seconde ; 2 s de recharge
+const ZG_MAX = 3, ZG_RATE = 0.5, ZG_SAFE = 4.5, ZG_LIFT = 0.33, ZG_CD = 2, ZG_CAP = 7;   // au-delà de 4,5 s la poussière s'échappe
+const zgMult = () => Math.min(ZG_MAX, 1 + ZG.t * ZG_RATE);
+function zgStart() {
+  if (ZG.on || ZG.cd > 0) return; ZG.on = true; ZG.t = 0; ZG.warned = false; ZG.lost = 0; lastInput = T; firstShake();
+  if (A.ctx) { const t = now0(); tone(220, t, 1.2, 0.03, 'sine', true, 660, 'sfx', 0.2); noise(t, 1, 0.012, 'highpass', 3000, 6000, 0.6, 1, 0.3); }
+  buzz(15);
+}
+function zgRelease() {
+  if (!ZG.on) return; ZG.on = false; const m = Math.round(zgMult() * 10) / 10; S.zgs = (S.zgs || 0) + 1;
+  // la poussière soulevée par l'apesanteur retombe avec le multiplicateur ; P.z garde le ×tempête du grain : tempête × apesanteur ≤ ×7
+  for (let i = 0; i < nF; i++) if (P.z[i]) { P.m[i] *= Math.min(m, ZG_CAP / P.z[i]); P.z[i] = 0; }
+  if (m >= 1.2) effectFly('×' + fmtM(m), '', 'stay', screenOf(0, -0.3), ZG.lost > 0 ? (ZH ? "失重结束，部分星尘飘走了" : 'La poussière retombe… un peu s’est échappée') : (ZH ? "星尘落下！" : 'La poussière retombe !'));
+  if (A.ctx) { const t = now0(); tone(660, t, 0.5, 0.03, 'sine', true, 220, 'sfx', 0.01); bleep(t + 0.1, LS[5] * 2 * Math.min(2, m / 1.5)); }
+  ZG.cd = ZG_CD; ZG.t = 0; buzz([10, 30, 10]);
+}
+function updateLune(dt, mult, frozen) {
+  if (ZG.cd > 0) ZG.cd -= dt;
+  // geste : appui long sans bouger
+  if (G.drag && !ZG.on && G.moved < 8 && performance.now() - G.down > 380 && !revealOpen && !shelfOpen) zgStart();
+  if (ZG.on) {
+    ZG.t += dt; lastInput = T;
+    // la poussière posée se soulève, petit à petit
+    const want = settledTotal() * ZG_LIFT * dt + ZG.carry, n = Math.floor(want); ZG.carry = want - n;
+    for (let q = 0; q < Math.min(n, 40); q++) { const p = takeSettled(); if (!p) break; if (spawn(p.x, p.y - 0.01, rand(-0.06, 0.06), -rand(0.05, 0.2), mult * poolW())) P.z[nF - 1] = Math.max(1, Math.round(mult)); }
+    // trop longtemps : la poussière qui touche le haut du verre s'échappe dans l'espace
+    if (ZG.t > ZG_SAFE) {
+      if (!ZG.warned) { ZG.warned = true; effectFly((ZH ? "小心，星尘要飘走了！" : 'Attention, elle s’échappe !'), '', 'stay', screenOf(0, -0.55)); if (A.ctx) tone(880, now0(), 0.3, 0.025, 'square', false, 440); }
+      for (let i = nF - 1; i >= 0; i--) if (P.y[i] < -0.8 && Math.random() < dt * 3) { sparks.push({ x: P.x[i], y: P.y[i], vx: rand(-0.05, 0.05), vy: -0.1, life: 0.6, t: 0, g: false }); ZG.lost++; kill(i); }
+    }
+    if (ZG.t > ZG_SAFE + 3) zgRelease();
+  }
+}
+
+// ---- chargement du moteur 3D (seulement pour cette boule) ----
+const M3 = { st: 0, api: null, err: '', icons: {}, t0: 0 };
+function m3Load() {
+  if (M3.st) return; M3.st = 1; M3.t0 = performance.now();
+  import('./moon3d.js' + AV).then(mod => mod.createMoonAsync ? mod.createMoonAsync() : mod.createMoon()).then(api => { M3.api = api; M3.st = 2; M3.icons = {}; try { renderIcons(); renderShop(true); } catch (e) {} })
+    .catch(e => { M3.st = -1; M3.err = String(e && e.message || e); console.error('lune 3D', e); });
+}
+// position à l'écran d'un objet 3D (en coordonnées de la boule)
+function lunePos(id, dy) {
+  if (M3.st === 2) { const p = M3.api.proj(id, dy); if (p) return p; }
+  const q = LPOS[id]; return q ? { x: q[0], y: q[1] } : { x: 0, y: 0 };
+}
+function lShow() {
+  const sh = {}; for (const id of ['tree', 'house', 'lamp', 'snowman', 'pond', 'house2', 'reindeer', 'church', 'market', 'train', 'bigtree', 'penguin', 'owl', 'igloo', 'bear', 'moon']) sh[id] = owned(id) ? popS(id) : 0;
+  return sh;
+}
+const SPR_MDUST = mkSprite([[0, 'rgba(255,255,255,1)'], [0.25, 'rgba(230,236,255,.9)'], [0.55, 'rgba(190,205,255,.32)'], [1, 'rgba(170,190,255,0)']]);
+const L_STARS = Array.from({ length: 160 }, (_, i) => ({ x: ((i * 0.618) % 1) * 2 - 1, y: -1 + ((i * 0.377) % 1) * 1.15, r: 0.002 + ((i * 0.53) % 1) * 0.004, p: i * 1.7 }));
+function drawSceneL() {
+  const st = stormVis, main = ctx.canvas === cvs;
+  if (main) m3Load();
+  // l'espace : toujours noir-violet, un peu plus clair « de jour » (le soleil éclaire la base)
+  const top = mixA('#141038', '#06041a', NIGHT), bot = mixA('#3a2c6a', '#1a1238', NIGHT);
+  const sky = ctx.createLinearGradient(0, -1, 0, 0.3); sky.addColorStop(0, css(mixA(top, '#2a1a4a', st * 0.5))); sky.addColorStop(1, css(mixA(bot, '#5a3a7a', st * 0.4)));
+  ctx.fillStyle = sky; ctx.fillRect(-1, -1, 2, 2); seeThrough(1);
+  ctx.fillStyle = '#fff'; for (const s of L_STARS) { ctx.globalAlpha = (0.35 + 0.45 * NIGHT) * (0.55 + 0.45 * Math.sin(T * 1.6 + s.p)); ell(s.x, s.y, s.r, s.r); ctx.fill(); } ctx.globalAlpha = 1;
+  // nébuleuse (« aurore » de cette boule) : grands voiles colorés qui respirent
+  if (owned('aurora')) { const a = popS('aurora'); ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    [[-0.45, -0.55, 0.55, '190,90,255'], [-0.1, -0.7, 0.4, '90,140,255'], [0.3, -0.45, 0.45, '255,110,190']].forEach(([x, y, r, c], k) => { const rr = r * (1 + 0.06 * Math.sin(T * 0.4 + k * 2)), g = ctx.createRadialGradient(x, y, 0, x, y, rr);
+      g.addColorStop(0, `rgba(${c},${(0.22 * a).toFixed(3)})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(x - rr, y - rr, rr * 2, rr * 2); }); ctx.restore(); }
+  drawShooting();
+  // comète(s) : noyau et queue en 3D (moon3d) ; sans modèle 3D, queue et noyau en 2D
+  const cm = []; { const n = lv('cloud') ? cloudCount() : 0; for (let k = 0; k < n; k++) { const a = k ? popS('cloud' + (k + 1)) : popS('cloud'); if (a > 0) cm.push({ x: cloudX(k), y: cloudY(k), a }); } }
+  const cm3 = M3.st === 2 && !!(M3.api.has && M3.api.has.cloud);
+  if (!cm3) for (const c of cm) cometTailL(c.x, c.y, c.a, true);
+  // la scène 3D
+  if (M3.st === 2) {
+    const Rpx = main ? Math.min(1280, Math.round(R * 2 * (window.devicePixelRatio || 1))) : 256;
+    const yaw = clamp(G.ox / Math.max(1, R) * 0.9, -0.35, 0.35) + 0.04 * Math.sin(T * 0.1), pitch = clamp(G.oy / Math.max(1, R) * 0.25, -0.08, 0.08);
+    const folkSt = main ? folk.map(f => ({ x: f.x, dir: f.dir, walk: f.state === 'walk' ? 1 : 0, k: popS('f', f.pop) })) : [];
+    const pp = owned('plane') ? planePos() : null, sp = owned('sleigh') ? sleighPos() : null;
+    const cv = M3.api.render({ t: T, px: Rpx, night: NIGHT, glow: GLOW, yaw, pitch, show: lShow(), folk: folkSt, plane: pp, sleigh: sp, comets: cm, launch: FINALE > 0 ? clamp((7.5 - FINALE - 1.2) / 5, 0, 1) : 0 });
+    ctx.drawImage(cv, -1, -1, 2, 2);
+    // décollage de la fusée (finale) : flamme et nuage de poussière sous la tuyère
+    const L = FINALE > 0 ? clamp((7.5 - FINALE - 1.2) / 5, 0, 1) : 0;
+    if (FINALE > 0 && owned('bigtree')) { const b0 = lunePos('bigtree', 0), b = lunePos('bigtree', L * L * 2.4 - 0.01), k = Math.min(1, (7.5 - FINALE) / 1);
+      ctx.save(); ctx.globalCompositeOperation = 'lighter';
+      for (let q = 0; q < 3; q++) { const fl = 0.05 + 0.03 * Math.sin(T * 40 + q), y = b.y + fl * (0.6 + q * 0.5); ctx.globalAlpha = k * (0.9 - q * 0.25); ctx.drawImage(SPR_HOT, b.x - fl * 0.7, b.y - fl * 0.2, fl * 1.4, (y - b.y) + fl); }
+      ctx.globalAlpha = k * 0.8; ctx.drawImage(SPR_GLOW, b.x - 0.12, b.y - 0.08, 0.24, 0.24); ctx.restore();
+      if (Math.random() < 0.6) smoke.push({ x: b0.x + rand(-0.05, 0.05), y: b0.y - 0.01, vx: rand(-0.15, 0.15), vy: -rand(0, 0.05), r: 0.02, a: 0.5 * k, t: 0, life: 2.2 });
+    }
+    for (const sm of smoke) { ctx.fillStyle = css(mixA('#dcd8e8', '#7a7898', NIGHT), sm.a * (1 - sm.t / sm.life)); ell(sm.x, sm.y, sm.r, sm.r * 0.7); ctx.fill(); }
+  } else {
+    // en attendant le moteur : un sol lunaire simple
+    const g = ctx.createLinearGradient(0, 0.05, 0, 1); g.addColorStop(0, css(mixA('#8a8890', '#3a3850', NIGHT))); g.addColorStop(1, css(mixA('#5a5862', '#24223a', NIGHT)));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(-1, 1); for (let x = -1; x <= 1.001; x += 0.05) ctx.lineTo(x, 0.06 + 0.02 * Math.sin(x * 9)); ctx.lineTo(1, 1); ctx.closePath(); ctx.fill();
+    if (main && M3.st >= 0) { ctx.save(); ctx.globalAlpha = 0.5 + 0.3 * Math.sin(T * 3); ctx.fillStyle = '#fff'; ctx.font = '0.06px system-ui, sans-serif'; ctx.textAlign = 'center'; ctx.fillText(ZH ? '基地加载中……' : 'La base se pose…', 0, -0.1); ctx.restore(); }
+  }
+  // la poussière posée : une couche scintillante devant la base
+  ctx.fillStyle = css(mixA('#c8c4d8', '#5a5878', NIGHT * 0.8), 0.85); ctx.beginPath(); ctx.moveTo(-1.02, gY(-1.02) + 0.012);
+  for (let x = -1.02; x <= 1.021; x += 0.03) ctx.lineTo(x, groundTop(x)); for (let x = 1.02; x >= -1.021; x -= 0.03) ctx.lineTo(x, gY(x) + 0.012); ctx.closePath(); ctx.fill();
+  ctx.save(); ctx.globalCompositeOperation = 'lighter'; for (let k = 0; k < 70; k++) { const x = ((k * 0.618) % 1) * 2 - 1, th = thickAt(x); if (th < 0.004) continue; const y = gY(x) + 0.006 - ((k * 0.37) % 1) * th, a = 0.4 + 0.6 * Math.max(0, Math.sin(T * 2.4 + k * 1.9));
+    ctx.globalAlpha = a; ctx.drawImage(SPR_MDUST, x - 0.008, y - 0.008, 0.016, 0.016); } ctx.restore();
+  drawGift();
+  if (st > 0.01) { ctx.fillStyle = `rgba(120,90,200,${(0.16 * st).toFixed(3)})`; ctx.fillRect(-1, -1, 2, 2); }
+  // poussière d'étoiles qui flotte
+  const fk = 1 + 0.4 * st; ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < nF; i++) { const g = P.g[i], sz = (g ? 0.04 : 0.026) * P.s[i] * fk * (0.8 + 0.25 * Math.sin(T * 5 + i)); ctx.globalAlpha = 0.9; ctx.drawImage(g ? SPR_GOLD : SPR_MDUST, P.x[i] - sz / 2, P.y[i] - sz / 2, sz, sz); }
+  ctx.restore();
+  // apesanteur : halo bleuté qui pulse, plus intense avec le multiplicateur
+  if (ZG.on) { const k = Math.min(1, ZG.t / 0.6), w = ZG.t > ZG_SAFE ? 0.5 + 0.5 * Math.sin(T * 14) : 0, g = ctx.createRadialGradient(0, -0.1, 0.3, 0, -0.1, 1.05);
+    g.addColorStop(0, 'rgba(120,170,255,0)'); g.addColorStop(1, `rgba(${w ? '255,120,120' : '120,170,255'},${(0.28 * k + 0.2 * w).toFixed(3)})`); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 2); }
+  drawFx();
+  const vg = ctx.createRadialGradient(0, -0.1, 0.55, 0, 0, 1); vg.addColorStop(0, 'rgba(20,10,50,0)'); vg.addColorStop(1, 'rgba(10,5,30,.3)'); ctx.fillStyle = vg; ctx.fillRect(-1, -1, 2, 2);
+}
+function drawObjL(id) { }   // tout est dans la scène 3D
+// queue d'une comète (vers le haut à droite) : voile large, cœur clair, grains de poussière qui s'en échappent, halo du noyau.
+// head : dessine aussi un noyau 2D (quand le noyau 3D n'est pas disponible)
+function cometTailL(x, y, a, head) {
+  const dx = 0.94, dy = -0.34, nx = -dy, ny = dx, L = 0.32 * a;
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const [w0, w1, len, c, al] of [[0.032, 0.11, 1, '140,190,255', 0.32], [0.016, 0.045, 0.85, '200,235,255', 0.5], [0.007, 0.012, 0.55, '255,255,255', 0.55]]) {
+    const ex = x + dx * L * len, ey = y + dy * L * len, mx = x + dx * L * len * 0.5, my = y + dy * L * len * 0.5, g = ctx.createLinearGradient(x, y, ex, ey);
+    g.addColorStop(0, `rgba(${c},${(al * a).toFixed(3)})`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g;
+    const W0 = w0 * a, W1 = w1 * a, WM = (W0 + W1) * 0.55;
+    ctx.beginPath(); ctx.moveTo(x + nx * W0, y + ny * W0); ctx.quadraticCurveTo(mx + nx * WM, my + ny * WM, ex + nx * W1, ey + ny * W1);
+    ctx.lineTo(ex - nx * W1 * 0.6, ey - ny * W1 * 0.6); ctx.quadraticCurveTo(mx - nx * WM * 0.7, my - ny * WM * 0.7, x - nx * W0, y - ny * W0); ctx.closePath(); ctx.fill();
+  }
+  for (let i = 0; i < 10; i++) { const u = (T * 0.3 + i / 10) % 1, off = Math.sin(i * 2.3 + T * 1.7) * 0.05 * u * a, sz = (0.028 - 0.016 * u) * a;
+    ctx.globalAlpha = (1 - u) * 0.9 * a; ctx.drawImage(SPR_MDUST, x + dx * L * u + nx * off - sz / 2, y + dy * L * u + ny * off - sz / 2, sz, sz); }
+  ctx.globalAlpha = 0.75 * a; ctx.drawImage(SPR_MDUST, x - 0.055 * a, y - 0.055 * a, 0.11 * a, 0.11 * a);
+  if (head) { ctx.globalAlpha = a; ctx.drawImage(SPR_MDUST, x - 0.035, y - 0.035, 0.07, 0.07); }
+  ctx.restore();
+}
+// vignettes de la boutique : rendues par le moteur 3D quand il est prêt
+const ICON_SPECS_L = () => {
+  const base = ICON_SPECS(), sp = {};
+  const ic = (id) => ({ cx: 0, cy: 0, size: 0.9, night: 0, t: 0, draw: () => { const im = M3.st === 2 ? (M3.icons[id] || (M3.icons[id] = M3.api.icon(id, 192))) : null; if (im) ctx.drawImage(im, -0.45, -0.45, 0.9, 0.9); else { ctx.fillStyle = 'rgba(200,200,230,.5)'; ell(0, 0, 0.18, 0.18); ctx.fill(); } } });
+  for (const id of ['tree', 'house', 'lamp', 'snowman', 'pond', 'house2', 'reindeer', 'church', 'market', 'bigtree', 'penguin', 'owl', 'igloo', 'bear', 'moon']) sp[id] = ic(id);
+  sp.train = ic('train'); sp.plane = ic('plane'); sp.sleigh = ic('sleigh'); sp.folk = ic('folk');   // satellite, navette, astronaute promeneur : rendus 3D aussi
+  return Object.assign(base, sp, {
+    more: { cx: 0, cy: 0, size: 0.3, night: 0.6, draw: () => { for (let k = 0; k < 7; k++) { const a = k * 2.4, r = 0.03 + (k % 3) * 0.025; ctx.drawImage(SPR_MDUST, Math.cos(a) * r - 0.03, Math.sin(a) * r - 0.03, 0.06, 0.06); } } },
+    gold: { cx: 0, cy: 0, size: 0.3, night: 0.6, draw: () => { for (let k = 0; k < 7; k++) { const a = k * 2.4, r = 0.03 + (k % 3) * 0.025; ctx.drawImage(SPR_GOLD, Math.cos(a) * r - 0.03, Math.sin(a) * r - 0.03, 0.06, 0.06); } } },
+    // comète : la queue en 2D, le noyau rendu par le moteur 3D
+    cloud: { cx: 0.05, cy: -0.02, size: 0.36, night: 0.8, t: 0.4, draw: () => { const h3 = M3.st === 2 && !!(M3.api.has && M3.api.has.cloud); cometTailL(-0.06, 0.03, 1, !h3);
+      const im = h3 ? (M3.icons.cloud || (M3.icons.cloud = M3.api.icon('cloud', 160))) : null; if (im) ctx.drawImage(im, -0.15, -0.06, 0.18, 0.18); } },
+    aurora: { cx: 0, cy: 0, size: 0.6, night: 1, draw: () => { [[-0.08, -0.05, 0.2, '190,90,255'], [0.08, 0.04, 0.18, '255,110,190']].forEach(([x, y, r, c]) => { const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${c},.7)`); g.addColorStop(1, `rgba(${c},0)`); ctx.fillStyle = g; ctx.fillRect(x - r, y - r, r * 2, r * 2); }); } },
+  });
+};
+
 /* =====================================================================
    7e BOULE : L'ÎLE VOLCANIQUE (tout en code, en attendant les illustrations)
    Gravité inversée : les braises montent du sol et viennent se poser sous le verre, en haut de la boule.
@@ -8425,6 +8649,7 @@ function drawScene() {
   if (isR()) return drawSceneR();
   if (isV()) return drawSceneV();
   if (isF()) return drawSceneF();
+  if (isL()) return drawSceneL();
   const st = stormVis;
   // ciel
   let top = mixA('#7fb3e0', '#0b1433', NIGHT), bot = mixA('#dbeeff', '#2c3f73', NIGHT);
@@ -8500,7 +8725,7 @@ function drawScene() {
 // ===================== FEU D'ARTIFICE (moteur commun) =====================
 // fusées qui montent avec une traînée, puis gerbes de plusieurs familles : pivoine, saule doré qui retombe, anneau, crépitement,
 // palmier ; halo coloré à l'explosion, scintillement final. Dessiné en lumière additive.
-const FWX = { rockets: [], parts: [], flashes: [] };
+const FWX = { rockets: [], parts: [], flashes: [], dim: 0 };
 const FW_PAL = [['#ff4a6a', '#ffd0dc'], ['#ffd23a', '#fff4c0'], ['#3ac8ff', '#d4f4ff'], ['#7aff6a', '#e0ffd8'], ['#c86aff', '#f0d8ff'], ['#ff9a3a', '#ffe0c0'], ['#ffffff', '#ffffff']];
 function fwxLaunch(x, ty, type, pal) {
   FWX.rockets.push({ x: x + rand(-0.03, 0.03), y: 0.2, vx: rand(-0.04, 0.04), vy: -Math.sqrt(2 * 0.55 * (0.2 - ty)), ty, type, pal, t: 0 });
@@ -8526,6 +8751,8 @@ function fwxShow(dt, rate = 1) {
     fwxLaunch(rand(-0.6, 0.6), rand(-0.75, -0.4), type, pal); if (Math.random() < 0.25 * rate) fwxLaunch(rand(-0.6, 0.6), rand(-0.7, -0.45), type, pal); }
 }
 function fwxStep(dt) {
+  // le ciel s'assombrit le temps du spectacle (surtout de jour) pour que les gerbes ressortent comme dans l'espace
+  const on = FWX.rockets.length || FWX.parts.length > 30 ? 1 : 0; FWX.dim += (on - FWX.dim) * (1 - Math.exp(-dt * (on ? 1.6 : 0.6)));
   for (let i = FWX.rockets.length - 1; i >= 0; i--) { const r = FWX.rockets[i]; r.t += dt; r.vy += 0.55 * dt; r.x += r.vx * dt; r.y += r.vy * dt;
     if (FWX.parts.length < 1100 && Math.random() < 0.8) FWX.parts.push({ x: r.x, y: r.y, vx: rand(-0.02, 0.02), vy: rand(0.02, 0.06), t: 0, life: rand(0.3, 0.5), c: '#ffb860', c2: '#fff0d0', drag: 2, g: 0.1, w: 0.6, trail: 1 });
     if (r.vy >= -0.05 || r.y <= r.ty) { fwxBurst(r); FWX.rockets.splice(i, 1); } }
@@ -8538,6 +8765,8 @@ const fwDot = c => FW_DOT[c] || (FW_DOT[c] = mkSprite([[0, 'rgba(255,255,255,1)'
 const FW_FL = {};
 const fwFlash = c => FW_FL[c] || (FW_FL[c] = mkSprite([[0, css(hex(c), 0.34)], [0.4, css(hex(c), 0.1)], [1, css(hex(c), 0)]], 128));
 function fwxDraw() {
+  const day = isL() ? 0 : clamp(1 - NIGHT * 1.4, 0, 1), dm = FWX.dim * (isL() ? 0 : (THEME === 'snow' ? 0.68 : 0.5) + 0.3 * day);
+  if (dm > 0.01) { const g = ctx.createLinearGradient(0, -1, 0, 0.25); g.addColorStop(0, `rgba(12,8,40,${dm.toFixed(3)})`); g.addColorStop(0.65, `rgba(20,12,50,${(dm * 0.75).toFixed(3)})`); g.addColorStop(1, 'rgba(20,12,50,0)'); ctx.fillStyle = g; ctx.fillRect(-1, -1, 2, 1.25); }
   if (!FWX.parts.length && !FWX.rockets.length && !FWX.flashes.length) return;
   ctx.save(); ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
   // éclair de l'explosion : un halo coloré qui teinte le ciel, et un cœur blanc très bref
@@ -8555,6 +8784,8 @@ function fwxDraw() {
     w /= (arr.length - 2) / 2;
     ctx.globalAlpha = a * 0.5; ctx.strokeStyle = col; ctx.lineWidth = 0.011 * w; ctx.stroke(wide);
     ctx.globalAlpha = Math.min(1, a * 1.2); ctx.strokeStyle = col === '#ffffff' ? col : css(mixA(col, '#ffffff', 0.3)); ctx.lineWidth = 0.0042 * w; ctx.stroke(core);
+    // de jour, la lumière seule se perd dans le ciel clair : on repasse le cœur en couleur pleine
+    if (day > 0.05) { ctx.globalCompositeOperation = 'source-over'; ctx.globalAlpha = Math.min(1, a * 1.1) * day; ctx.strokeStyle = col === '#ffffff' ? '#fff6d8' : col; ctx.lineWidth = 0.0055 * w; ctx.stroke(core); ctx.globalCompositeOperation = 'lighter'; }
     // têtes lumineuses
     const dot = fwDot(arr[0]); ctx.globalAlpha = a * 0.45;
     for (let q = 2; q < arr.length; q += 4) { const p = arr[q], u = arr[q + 1]; if (u > 0.6) continue; const r = 0.011 * p.w * (1 - u * 0.4); ctx.drawImage(dot, p.x - r, p.y - r, r * 2, r * 2); } }
@@ -8679,7 +8910,7 @@ function draw() {
   // gains flottants
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   for (const f of GHIDE ? [] : floats) {
-    const a = 1 - f.t / 1.3, fs = Math.max(14, R * 0.075) * (f.st ? 1.35 : 1), y = f.y - f.t * 46, fc = f.g ? '#ffd86b' : f.st ? (isD() ? '#ffd9a0' : isJ() ? '#ffd0e0' : isP() ? '#e0d4ff' : isR() ? '#cfe4ff' : isV() ? '#ffc890' : isF() ? '#ffc8ec' : '#bfe9ff') : '#ffffff';
+    const a = 1 - f.t / 1.3, fs = Math.max(14, R * 0.075) * (f.st ? 1.35 : 1), y = f.y - f.t * 46, fc = f.g ? '#ffd86b' : f.st ? (isD() ? '#ffd9a0' : isJ() ? '#ffd0e0' : isP() ? '#e0d4ff' : isR() ? '#cfe4ff' : isV() ? '#ffc890' : isF() ? '#ffc8ec' : isL() ? '#d8e0ff' : '#bfe9ff') : '#ffffff';
     ctx.globalAlpha = Math.min(1, a * 1.6);
     ctx.font = `600 ${fs}px Fredoka, system-ui, sans-serif`;
     if (THEME !== 'snow') {
@@ -8687,7 +8918,7 @@ function draw() {
       ctx.textAlign = 'left';
       ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText(f.txt, x0 + 1, y + 2);
       ctx.fillStyle = fc; ctx.fillText(f.txt, x0, y);
-      ctx.drawImage(isSea() ? BUB_IMG : isJ() ? PETAL_IMG : isP() ? DUST_IMG : isR() ? DROP_IMG : isV() ? EMBER_IMG : isF() ? CONF_IMG : GRAIN_IMG, x0 + tw + fs * 0.12, y - fs * 0.45, fs * 0.9, fs * 0.9);
+      ctx.drawImage(isSea() ? BUB_IMG : isJ() ? PETAL_IMG : isP() ? DUST_IMG : isR() ? DROP_IMG : isV() ? EMBER_IMG : isF() ? CONF_IMG : isL() ? DUST_IMG : GRAIN_IMG, x0 + tw + fs * 0.12, y - fs * 0.45, fs * 0.9, fs * 0.9);
       ctx.textAlign = 'center';
     } else {
       ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillText(f.txt + ' ❄', f.x + 1, y + 2);
@@ -8758,14 +8989,14 @@ function renderIcons() {
   const savePop = Object.assign({}, popT);
   S.lv = Object.fromEntries([...ITEMS, ...SECRETS].map(i => [i.id, 1]));
   for (const id in S.lv) popT[id] = -100;
-  const specs = isD() ? ICON_SPECS_D() : isSea() ? ICON_SPECS_M() : isJ() ? ICON_SPECS_J() : isP() ? ICON_SPECS_P() : isR() ? ICON_SPECS_R() : isV() ? ICON_SPECS_V() : isF() ? ICON_SPECS_F() : ICON_SPECS(), keepL = LANT.slice(), keepOff = [PLANE_OFF, SLEIGH_OFF]; PLANE_OFF = SLEIGH_OFF = 0;
+  const specs = isD() ? ICON_SPECS_D() : isSea() ? ICON_SPECS_M() : isJ() ? ICON_SPECS_J() : isP() ? ICON_SPECS_P() : isR() ? ICON_SPECS_R() : isV() ? ICON_SPECS_V() : isF() ? ICON_SPECS_F() : isL() ? ICON_SPECS_L() : ICON_SPECS(), keepL = LANT.slice(), keepOff = [PLANE_OFF, SLEIGH_OFF]; PLANE_OFF = SLEIGH_OFF = 0;
   for (const id in specs) {
     const sp = specs[id];
     try {
       const c = document.createElement('canvas'); c.width = c.height = SZ; ctx = c.getContext('2d');
       const si = sprIcon(id);
       if (si) { const Z = 256, pad = Z * 0.02; c.width = c.height = Z; const q = Math.min((Z - 2 * pad) / si.naturalWidth, (Z - 2 * pad) / si.naturalHeight), w = si.naturalWidth * q, h = si.naturalHeight * q; ctx.drawImage(si, (Z - w) / 2, (Z - h) / 2, w, h); ICONS[id] = c.toDataURL('image/webp', 0.9); continue; }
-      NIGHT = sp.night; GLOW = smooth(0.3, 0.62, NIGHT); SNOWTOP = isD() ? sandTop(NIGHT * 0.5) : isSea() ? seaTop(NIGHT * 0.5) : isJ() ? jTop(NIGHT * 0.5) : isP() ? pTop(NIGHT * 0.5) : isR() ? rTop(NIGHT * 0.5) : isV() ? vTop(NIGHT * 0.5) : isF() ? fTop(NIGHT * 0.5) : mixA('#ffffff', '#dde7fa', NIGHT * 0.4);
+      NIGHT = sp.night; GLOW = smooth(0.3, 0.62, NIGHT); SNOWTOP = isD() ? sandTop(NIGHT * 0.5) : isSea() ? seaTop(NIGHT * 0.5) : isJ() ? jTop(NIGHT * 0.5) : isP() ? pTop(NIGHT * 0.5) : isR() ? rTop(NIGHT * 0.5) : isV() ? vTop(NIGHT * 0.5) : isF() ? fTop(NIGHT * 0.5) : isL() ? mixA('#d8d4e8', '#6a6888', NIGHT * 0.4) : mixA('#ffffff', '#dde7fa', NIGHT * 0.4);
       if (sp.t !== undefined) T = sp.t;
       const k = SZ / sp.size;
       ctx.setTransform(k, 0, 0, k, SZ / 2 - sp.cx * k, SZ / 2 - sp.cy * k);
@@ -8789,7 +9020,7 @@ function hud(dt) {
   $('#storm').classList.toggle('on', storm);
   $('#storm i').style.width = Math.min(100, E * 100) + '%';
   const lab = $('#stormLabel');
-  const txt = isSea() && WH.on ? (ZH ? `漩涡！气泡 ×${fmtM(Math.round(whMult() * 10) / 10)}` : `Tourbillon ! bulles ×${fmtM(Math.round(whMult() * 10) / 10)}`) : isJ() && JW.on ? (ZH ? `狂风！花瓣 ×${fmtM(Math.round(jwMult() * 10) / 10)}` : `Bourrasque ! pétales ×${fmtM(Math.round(jwMult() * 10) / 10)}`) : isF() && RH.combo >= 2 ? (ZH ? `踩准节拍！彩纸 ×${fmtM(Math.round(RH.m * 10) / 10)}` : `En rythme ! confettis ×${fmtM(Math.round(RH.m * 10) / 10)}`) : isV() && ER.t > 0 && ER.m > 1 ? (ZH ? `火山喷发！火星 ×${fmtM(ER.m)}` : `Éruption ! braises ×${fmtM(ER.m)}`) : isV() && ER.down && ER.p > 0.05 ? (ZH ? '蓄力中……在绿色区域松手' : 'Ça gronde… relâche dans le vert') : isR() && RW.on ? (ZH ? `大雨！雨滴 ×${fmtM(Math.round(rwMult() * 10) / 10)}` : `Averse ! gouttes ×${fmtM(Math.round(rwMult() * 10) / 10)}`) : isP() && MAG.on ? (ZH ? `磁力星 · 松手得 ×${fmtM(Math.round(magMult() * 10) / 10)}` : `Étoile-aimant · lâche pour ×${fmtM(Math.round(magMult() * 10) / 10)}`) : freeStorm > 0 ? `${TX.stormFree(stormMult())} · ${Math.ceil(freeStorm)} s` : goldRush > 0 ? `${TX.goldLab} · ${Math.ceil(goldRush)} s` : storm ? TX.stormOn(stormMult()) : E > 0.08 ? (ZH ? "再摇一摇……" : 'Secoue encore…') : TX.stormIdle;
+  const txt = isL() && ZG.on ? (ZG.t > ZG_SAFE ? (ZH ? '星尘要飘走了，快松手！' : 'Elle s’échappe, lâche !') : (ZH ? `失重！星尘 ×${fmtM(Math.round(zgMult() * 10) / 10)}` : `Apesanteur ! poussière ×${fmtM(Math.round(zgMult() * 10) / 10)}`)) : isSea() && WH.on ? (ZH ? `漩涡！气泡 ×${fmtM(Math.round(whMult() * 10) / 10)}` : `Tourbillon ! bulles ×${fmtM(Math.round(whMult() * 10) / 10)}`) : isJ() && JW.on ? (ZH ? `狂风！花瓣 ×${fmtM(Math.round(jwMult() * 10) / 10)}` : `Bourrasque ! pétales ×${fmtM(Math.round(jwMult() * 10) / 10)}`) : isF() && RH.combo >= 2 ? (ZH ? `踩准节拍！彩纸 ×${fmtM(Math.round(RH.m * 10) / 10)}` : `En rythme ! confettis ×${fmtM(Math.round(RH.m * 10) / 10)}`) : isV() && ER.t > 0 && ER.m > 1 ? (ZH ? `火山喷发！火星 ×${fmtM(ER.m)}` : `Éruption ! braises ×${fmtM(ER.m)}`) : isV() && ER.down && ER.p > 0.05 ? (ZH ? '蓄力中……在绿色区域松手' : 'Ça gronde… relâche dans le vert') : isR() && RW.on ? (ZH ? `大雨！雨滴 ×${fmtM(Math.round(rwMult() * 10) / 10)}` : `Averse ! gouttes ×${fmtM(Math.round(rwMult() * 10) / 10)}`) : isP() && MAG.on ? (ZH ? `磁力星 · 松手得 ×${fmtM(Math.round(magMult() * 10) / 10)}` : `Étoile-aimant · lâche pour ×${fmtM(Math.round(magMult() * 10) / 10)}`) : freeStorm > 0 ? `${TX.stormFree(stormMult())} · ${Math.ceil(freeStorm)} s` : goldRush > 0 ? `${TX.goldLab} · ${Math.ceil(goldRush)} s` : storm ? TX.stormOn(stormMult()) : E > 0.08 ? (ZH ? "再摇一摇……" : 'Secoue encore…') : TX.stormIdle;
   if (lab.textContent !== txt) lab.textContent = txt;
   lab.classList.toggle('on', storm || goldRush > 0);
   if (isD()) { const b = $('#bFlip'), v = (FLIP.cd / 20).toFixed(3); if (b._cd !== v) { b._cd = v; b.style.setProperty('--cd', v); b.classList.toggle('ready', FLIP.cd <= 0); } }
@@ -8809,7 +9040,7 @@ function hud(dt) {
 let lastFrame = performance.now();
 // cadence : 60 images/s quand on joue, 30 au repos ou en économie d'énergie
 let perfAcc = 0, perfN = 0;
-function busy() { return T - lastInput < 6 || stormVis > 0.05 || storm || MAG.on || JW.on || RW.on || ER.down || ER.t > 0 || (isF() && RH.combo > 0) || FINALE > 0 || (TUTO && TUTO.step >= 0); }
+function busy() { return T - lastInput < 6 || stormVis > 0.05 || storm || MAG.on || JW.on || RW.on || ER.down || ER.t > 0 || (isF() && RH.combo > 0) || ZG.on || FINALE > 0 || (TUTO && TUTO.step >= 0); }
 function frame(now) {
   requestAnimationFrame(frame);
   const want = !ECO && busy() ? 1 / 60 : 1 / 30;
@@ -8820,7 +9051,7 @@ function frame(now) {
   GLOW = smooth(0.3, 0.62, NIGHT);
   if (prevNight < 0.95 && NIGHT >= 0.95) S.nights = (S.nights || 0) + 1;
   prevNight = NIGHT;
-  SNOWTOP = isD() ? sandTop(NIGHT) : isSea() ? seaTop(NIGHT) : isJ() ? jTop(NIGHT) : isP() ? pTop(0.3) : isR() ? rTop(NIGHT) : isV() ? vTop(NIGHT) : isF() ? fTop(NIGHT) : mixA('#ffffff', '#c9d7f2', NIGHT);
+  SNOWTOP = isD() ? sandTop(NIGHT) : isSea() ? seaTop(NIGHT) : isJ() ? jTop(NIGHT) : isP() ? pTop(0.3) : isR() ? rTop(NIGHT) : isV() ? vTop(NIGHT) : isF() ? fTop(NIGHT) : isL() ? mixA('#d8d4e8', '#6a6888', NIGHT * 0.8) : mixA('#ffffff', '#c9d7f2', NIGHT);
   const t0 = performance.now();
   camUpdate(dt); update(dt); draw(); hud(dt);
   // si une image coûte trop cher en continu, on baisse la définition (le téléphone chauffe moins)
@@ -8855,8 +9086,10 @@ $('#devMenu').addEventListener('click', e => {
   else if (a === 'planet') { ['snow', 'desert', 'sea', 'garden'].forEach(id => { const g = gOf(id); g.started = true; if (!g.done) { g.done = true; g.stars = Math.max(1, g.stars || 0); } }); saveShelf(); switchTheme('planet'); refreshBonus(); toast((ZH ? "欢迎来到小小星球" : 'Bienvenue sur la petite planète')); }
   else if (a === 'paris') { ['snow', 'desert', 'sea', 'garden', 'planet'].forEach(id => { const g = gOf(id); g.started = true; if (!g.done) { g.done = true; g.stars = Math.max(1, g.stars || 0); } }); saveShelf(); switchTheme('paris'); refreshBonus(); toast((ZH ? "欢迎来到雨中巴黎" : 'Bienvenue à Paris sous la pluie')); }
   else if (a === 'volcano') { ['snow', 'desert', 'sea', 'garden', 'planet', 'paris'].forEach(id => { const g = gOf(id); g.started = true; if (!g.done) { g.done = true; g.stars = Math.max(1, g.stars || 0); } }); saveShelf(); switchTheme('volcano'); refreshBonus(); toast((ZH ? "欢迎来到火山岛" : 'Bienvenue sur l’île volcanique')); }
+  else if (a === 'lune') { ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano', 'fair'].forEach(id => { const g = gOf(id); g.started = true; if (!g.done) { g.done = true; g.stars = Math.max(1, g.stars || 0); } }); saveShelf(); switchTheme('lune'); refreshBonus(); toast((ZH ? "欢迎来到月球基地" : 'Bienvenue sur la base lunaire')); }
   else if (a === 'fair') { ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano'].forEach(id => { const g = gOf(id); g.started = true; if (!g.done) { g.done = true; g.stars = Math.max(1, g.stars || 0); } }); saveShelf(); switchTheme('fair'); refreshBonus(); toast((ZH ? "欢迎来到游乐场" : 'Bienvenue à la fête foraine')); }
   else if (a === 'garden') { ['snow', 'desert', 'sea'].forEach(id => { const g = gOf(id); g.started = true; if (!g.done) { g.done = true; g.stars = Math.max(1, g.stars || 0); } }); saveShelf(); switchTheme('garden'); refreshBonus(); toast((ZH ? "欢迎来到日式庭园" : 'Bienvenue au jardin japonais')); }
+  else if (a === 'gifts') { S.gk = { r: 1, s: 1, g: 1 }; S.gifts = Math.max(S.gifts || 0, 3); checkSecrets(); save(); toast((ZH ? "已获得 3 份礼物" : 'Les 3 cadeaux sont débloqués')); }
   else if (a === 'money') { S.snow += 1e6; S.total += 1e6; toast('+1 M ❄'); }
   else if (a === 'wipe') {
     if (performance.now() - devWipe < 3000) { try { Object.keys(localStorage).filter(k => k.startsWith('tinyglobe')).forEach(k => localStorage.removeItem(k)); } catch (_) {} save = () => {}; location.reload(); return; }
@@ -8912,6 +9145,11 @@ const TSTEPS_F = [
   { kind: 'beat', text: (ZH ? "新玩法：跟着节拍！" : 'Nouveau : tape en rythme !'), sub: TOUCH ? (ZH ? "灯泡一亮就轻点水晶球。踩得越准，彩纸越多（最高 ×3）" : 'Tapote la boule chaque fois que les ampoules s’allument. Plus tu tombes juste, plus ça rapporte (jusqu’à ×3)') : (ZH ? "灯泡一亮就点击水晶球。踩得越准，彩纸越多（最高 ×3）" : 'Clique sur la boule chaque fois que les ampoules s’allument. Plus tu tombes juste, plus ça rapporte (jusqu’à ×3)'), until: () => (S.beats || 0) >= 4 },
   { kind: 'end', text: (ZH ? "轮到你啦！" : 'À toi de jouer !'), sub: (ZH ? "建好你的游乐场……再找找它的秘密 🤫" : 'Complète ta fête foraine… et cherche ses secrets 🤫'), wait: 5 },
 ];
+const TSTEPS_L = [
+  { kind: 'shake', text: (ZH ? "欢迎来到月球基地！摇一摇水晶球" : 'Bienvenue sur la base lunaire ! Secoue la boule'), sub: (ZH ? "每粒落地的星尘都能带来 ❄" : 'Chaque grain de poussière qui se pose te rapporte ❄'), until: () => S.snow >= 30 },
+  { kind: 'zg', text: (ZH ? "新玩法：失重！" : 'Nouveau : l’apesanteur !'), sub: TOUCH ? (ZH ? "按住水晶球不动：星尘会飘起来。飘得越久越值钱……但别太久！" : 'Garde le doigt appuyé sans bouger : la poussière se met à flotter. Plus elle flotte, plus elle vaudra… mais lâche avant qu’elle s’échappe !') : (ZH ? "按住鼠标不动：星尘会飘起来。飘得越久越值钱……但别太久！" : 'Garde le clic appuyé sans bouger : la poussière se met à flotter. Plus elle flotte, plus elle vaudra… mais lâche avant qu’elle s’échappe !'), until: () => (S.zgs || 0) >= 1 },
+  { kind: 'end', text: (ZH ? "轮到你啦！" : 'À toi de jouer !'), sub: (ZH ? "建好你的月球基地……再找找它的秘密 🤫" : 'Complète ta base lunaire… et cherche ses secrets 🤫'), wait: 5 },
+];
 let TSTEPS = TSTEPS_S;
 
 // ---- quelle boule est en jeu ? ----
@@ -8920,6 +9158,7 @@ if (['#desert', '#sea', '#garden'].includes(location.hash)) { const g = gOf('sno
 if (['#sea', '#garden'].includes(location.hash)) { const g = gOf('desert'); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); SH.cur = 'sea'; }
 if (location.hash === '#planet') { ['snow', 'desert', 'sea', 'garden'].forEach(id => { const g = gOf(id); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); }); SH.cur = 'planet'; }
 if (location.hash === '#volcano') { ['snow', 'desert', 'sea', 'garden', 'planet', 'paris'].forEach(id => { const g = gOf(id); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); }); SH.cur = 'volcano'; }
+if (location.hash === '#lune') { ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano', 'fair'].forEach(id => { const g = gOf(id); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); }); SH.cur = 'lune'; }
 if (location.hash === '#fair') { ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano'].forEach(id => { const g = gOf(id); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); }); SH.cur = 'fair'; }
 if (location.hash === '#paris') { ['snow', 'desert', 'sea', 'garden', 'planet'].forEach(id => { const g = gOf(id); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); }); SH.cur = 'paris'; }
 if (location.hash === '#garden') { const g = gOf('sea'); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); SH.cur = 'garden'; }
@@ -8959,6 +9198,7 @@ function tutoPlace(first) {
   else if (st.kind === 'press') { cls = 'on hold'; x = CX0 + R0 * VX - 22; y = CY0 + R0 * (VCY + 0.06); }
   else if (st.kind === 'beat') { cls = 'on beat'; x = CX0 - 22; y = CY0 + R0 * 0.1; }
   else if (st.kind === 'magnet') { cls = 'on hold'; x = CX0 + R0 * 0.45 - 22; y = CY0 - R0 * 0.5; }
+  else if (st.kind === 'zg') { cls = 'on hold'; x = CX0 - 22; y = CY0 + R0 * 0.1; }
   else if (st.kind === 'buy' || st.kind === 'look') {
     const tl = document.querySelector(`#tiles .tile[data-id="${st.id}"]`);
     if (tl) { if (first) tl.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' }); const sr = $('#shop').getBoundingClientRect(), tv = $('#tiles'); cls = 'on tap'; x = sr.left + tl.offsetLeft - tv.scrollLeft + tl.offsetWidth / 2 - 22; y = sr.top + tl.offsetTop - tv.scrollTop + tl.offsetHeight * 0.45; }
@@ -8977,7 +9217,7 @@ function tutoTick() {
   const co = $('#coach');
   if (revealOpen) { co.classList.remove('on'); setIf($('#hand'), 'cls', ''); TUTO.wasReveal = true; return; }
   if (TUTO.wasReveal) { TUTO.wasReveal = false; tutoShow(); return; }
-  if ((st.kind === 'shake' || st.kind === 'flip' || st.kind === 'whirl' || st.kind === 'gust' || st.kind === 'pour' || st.kind === 'press' || st.kind === 'beat' || st.kind === 'magnet') && st.until()) { TUTO.step++; tutoShow(); return; }
+  if ((st.kind === 'shake' || st.kind === 'flip' || st.kind === 'whirl' || st.kind === 'gust' || st.kind === 'pour' || st.kind === 'press' || st.kind === 'beat' || st.kind === 'magnet' || st.kind === 'zg') && st.until()) { TUTO.step++; tutoShow(); return; }
   if ((st.kind === 'point' || st.kind === 'end') && !st.tap && T - TUTO.t0 > st.wait) { TUTO.step++; tutoShow(); return; }
   tutoPlace();
 }
@@ -9005,7 +9245,7 @@ if (away > 30 && S.shaken) {
 }
 if (S.shaken) $('#hint').style.opacity = 0;
 renderIcons(); resize(); syncTools(); renderShop(true); resize();
-window.__tg = { beat: () => ({ shift: BEAT_SHIFT, theme: MUS.theme, n: musInst.length, ctx: A.ctx && A.ctx.state }), bench: n => { const c = cvs.getContext("2d"); const t0 = performance.now(); for (let i = 0; i < n; i++) { T += 1 / 60; update(1 / 60); draw(); c.getImageData(0, 0, 1, 1); } return (performance.now() - t0) / n; }, icons: () => ICONS, rh: () => RH, tap: (good = 1) => { const lat = A.ctx ? Math.min(0.15, (A.ctx.baseLatency || 0) + (A.ctx.outputLatency || 0)) : 0; fairTap(Math.round(beatNow() / BEAT_F) * BEAT_F + lat + (good === 1 ? 0 : good === 2 ? 0.12 : 0.3)); }, er: () => ER, erz: () => erZone(), finale: () => finaleShow(), tuto: () => TUTO, tutoStart: () => tutoStart(), sfxAll: () => { audioInit(); let d = 0; for (const k in BUY_SFX) { setTimeout(() => sfxBuy(k), d); d += 150; } for (let i = 0; i < 20; i++) { sfx.land(i); sfx.goldLand(); } sfx.drop(); sfx.cloudUp(); }, storm12: () => { freeStorm = 12; }, gold15: () => { goldRush = 15; }, S: () => S, buy, nF: () => nF, settled: settledTotal, gift: () => spawnGift(0, -0.2), collect: collectGift, night: v => { T += v; }, T: () => T, geo: () => ({ CX, CY, R, sy: baseY(OBJ.snowman) - 0.15, sx: OBJ.snowman.x }), G: () => ({ vx: G.vx, ox: G.ox, aL: G.aL }), motion: () => motionOK,
+window.__tg = { fin: () => FINALE, zg: () => ({ on: ZG.on, t: ZG.t, drag: G.drag, moved: G.moved, down: G.down, now: performance.now() }), beat: () => ({ shift: BEAT_SHIFT, theme: MUS.theme, n: musInst.length, ctx: A.ctx && A.ctx.state }), bench: n => { const c = cvs.getContext("2d"); const t0 = performance.now(); for (let i = 0; i < n; i++) { T += 1 / 60; update(1 / 60); draw(); c.getImageData(0, 0, 1, 1); } return (performance.now() - t0) / n; }, icons: () => ICONS, rh: () => RH, tap: (good = 1) => { const lat = A.ctx ? Math.min(0.15, (A.ctx.baseLatency || 0) + (A.ctx.outputLatency || 0)) : 0; fairTap(Math.round(beatNow() / BEAT_F) * BEAT_F + lat + (good === 1 ? 0 : good === 2 ? 0.12 : 0.3)); }, er: () => ER, erz: () => erZone(), finale: () => finaleShow(), tuto: () => TUTO, tutoStart: () => tutoStart(), sfxAll: () => { audioInit(); let d = 0; for (const k in BUY_SFX) { setTimeout(() => sfxBuy(k), d); d += 150; } for (let i = 0; i < 20; i++) { sfx.land(i); sfx.goldLand(); } sfx.drop(); sfx.cloudUp(); }, storm12: () => { freeStorm = 12; }, gold15: () => { goldRush = 15; }, S: () => S, buy, nF: () => nF, settled: settledTotal, gift: () => spawnGift(0, -0.2), collect: collectGift, night: v => { T += v; }, T: () => T, geo: () => ({ CX, CY, R, sy: baseY(OBJ.snowman) - 0.15, sx: OBJ.snowman.x }), G: () => ({ vx: G.vx, ox: G.ox, aL: G.aL }), motion: () => motionOK,
   mus: () => ({ scene: SCENE, theme: MUS.theme, inst: musInst.length, buf: Object.keys(MUS.buf), t: A.ctx && +A.ctx.currentTime.toFixed(1), ends: musInst.map(i => +i.end.toFixed(1)) }), musNearEnd: () => { const l = musInst[musInst.length - 1]; if (l) l.end = A.ctx.currentTime + MUS.xf + 1.2; }, wh: () => ({ ...WH }), whOn: (v = 1) => { WH.v = v; WH.dir = 1; }, jwOn: (v = 1, d = 1) => { JW.v = v; JW.dir = d; }, mag: () => ({ ...MAG }), magAt: (x, y, c = 1) => { const s = screenOf(x, y); MAG.px = s.x; MAG.py = s.y; MAG.on = true; MAG.c = c; }, jw: () => ({ ...JW }), drag: () => G.drag,
   fxImg: m => { const k = ctx; const c2 = document.createElement('canvas'); c2.width = c2.height = 400; ctx = c2.getContext('2d'); ctx.fillStyle = '#336'; ctx.fillRect(0, 0, 400, 400); ctx.setTransform(196, 0, 0, 196, 200, 200); fxDraw(m, 1, 1); ctx = k; return c2.toDataURL(); },
   audio: () => A.ctx ? [+A.sfx.gain.value.toFixed(2), +A.ui.gain.value.toFixed(2)] : null,
