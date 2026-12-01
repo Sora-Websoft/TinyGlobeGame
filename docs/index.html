@@ -376,7 +376,7 @@ body.th-desert .price .pc{background:radial-gradient(circle at 35% 30%,#fff1c8,#
 .fxt.rate .sy,.rv-big.rate .sy{--sy-stroke:#0a5a48}
 #shb{display:none;font-size:12.5px;font-weight:700;color:var(--gold-ink);padding:2px 11px 3px;border-radius:999px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-lo));box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 0 var(--gold-lip)}
 #shb.on{display:block}
-#boostTag{position:fixed;left:18px;bottom:146px;z-index:5;display:none;flex-direction:column;gap:2px;pointer-events:none}
+#boostTag{position:static;margin-top:2px;display:none;flex-direction:column;gap:2px;pointer-events:none}
 #boostTag.on{display:flex}
 #boostTag b.bin{animation:bTagIn .4s cubic-bezier(.2,.8,.3,1) both}
 #boostTag b.bout{animation:bTagOut .45s ease-in forwards}
@@ -386,7 +386,7 @@ body.th-desert .price .pc{background:radial-gradient(circle at 35% 30%,#fff1c8,#
 @keyframes fadeIn{from{opacity:0}}@keyframes fadeOut{to{opacity:0}}
 #boostTag b{display:block;font-family:var(--display);font-weight:400;font-size:19px;letter-spacing:.4px;color:#ffe27a;-webkit-text-stroke:4px rgba(30,12,50,.85);paint-order:stroke fill;text-shadow:0 2px 0 rgba(20,8,40,.6),0 0 14px rgba(255,190,80,.45);width:max-content;line-height:1.15}
 #boostTag b small{font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:13px;color:#fff3c4;margin-left:7px;-webkit-text-stroke:3px rgba(30,12,50,.85);paint-order:stroke fill}
-@media (max-width:760px){#boostTag{left:12px;bottom:calc(var(--trayH,214px) + 14px)} body.shopopen #boostTag{opacity:0}}
+@media (max-width:760px){#boostTag b{font-size:16px}#boostTag b small{font-size:12px}}
 #zenTag{display:none;font-size:12.5px;font-weight:700;color:#ffe27a;padding:3px 12px;border-radius:999px;background:rgba(16,12,44,.65);box-shadow:inset 0 0 0 1.5px rgba(255,220,120,.35)}
 body.zen #zenTag{display:none}
 body.zen #shop{display:none}
@@ -957,6 +957,7 @@ body.th-garden .price .pc{background:radial-gradient(circle at 35% 30%,#fff0f5,#
   <div id="shb"></div>
   <div id="zenTag">Boule terminée ✓ · mode zen</div>
   <div id="stormWrap"><div id="storm"><i></i></div><div id="stormLabel">Secoue fort pour lancer une tempête</div></div>
+  <div id="boostTag" aria-live="polite"></div>
 </div>
 
 <div id="shop">
@@ -1032,7 +1033,6 @@ body.th-garden .price .pc{background:radial-gradient(circle at 35% 30%,#fff0f5,#
     </div>
   </div>
 </div>
-<div id="boostTag" aria-live="polite"></div>
 <div id="hint"></div>
 <div id="toast"></div>
 
@@ -1449,7 +1449,11 @@ function unlockAudio() {
   if (!A.html) { try { A.html = new Audio(SILENT_WAV); A.html.loop = true; A.html.setAttribute('playsinline', ''); A.html.play().catch(() => { A.html = null; }); } catch (e) { A.html = null; } }
 }
 ['touchend', 'click', 'pointerup', 'keydown'].forEach(ev => addEventListener(ev, unlockAudio, { capture: true, passive: true }));
-document.addEventListener('visibilitychange', () => { if (!document.hidden && A.ctx && A.ctx.state !== 'running') A.ctx.resume().catch(() => {}); });
+function bgPause() { save(); if (A.ctx && A.ctx.state === 'running') A.ctx.suspend().catch(() => {}); try { if (navigator.mediaSession) navigator.mediaSession.playbackState = 'paused'; } catch (_) {} }
+function bgResume() { lastFrame = performance.now(); if (A.ctx && A.ctx.state !== 'running') A.ctx.resume().catch(() => {}); try { if (navigator.mediaSession) navigator.mediaSession.playbackState = 'playing'; } catch (_) {} }
+document.addEventListener('visibilitychange', () => { if (document.hidden) bgPause(); else bgResume(); });
+addEventListener('pagehide', bgPause); addEventListener('pageshow', e => { if (!document.hidden) bgResume(); });
+addEventListener('blur', () => { if (document.hidden) bgPause(); });
 function audioInit() {
   if (A.ctx) { if (A.ctx.state === 'suspended') A.ctx.resume().catch(() => {}); return; }
   try {
@@ -1902,7 +1906,7 @@ $('#tiles').addEventListener('click', e => {
     const c = cost(it);
     if (S.snow >= c) buy(id); else toast((ZH ? `${it.nm}：${descOf(it)}。还差 ${fmt(c - S.snow)} ❄` : `${it.nm} : ${descOf(it)}. Il te manque ${fmt(c - S.snow)}\u00a0❄`), 2600);
   } else if (mode === 'locked') toast((ZH ? `${it.nm} 需要先解锁：${BYID[it.needs].nm}` : `${it.nm} se débloque avec : ${BYID[it.needs].nm}`), 2400);
-  else if (mode === 'secret') toast(TEASERS[Math.floor(Math.random() * TEASERS.length)], 2600);
+  else if (mode === 'secret') { if (isK()) LT.hintT = T; toast(isK() ? (Object.keys(KHIDE).some(kHideReady) ? (ZH ? '一个秘密藏在洞穴的黑暗里……用提灯找找 🔦' : 'Un secret dort dans le noir… allume ta lanterne et cherche <b>là où ça brille</b> ✨') : (ZH ? '继续建造洞穴：新的秘密会躲进黑暗里 🔦' : 'Agrandis ta grotte : de nouveaux secrets viendront se cacher dans le noir 🔦')) : TEASERS[Math.floor(Math.random() * TEASERS.length)], 3000); }
   else toast(`${it.nm} : ${descOf(it)}`, 2200);
 });
 function objAnchor(id) {
@@ -3200,7 +3204,7 @@ function drawOwl() {
    twinkle: petites lumières qui scintillent la nuit [x, y, couleur]
    ===================================================================== */
 const SP = 'assets/sprites/';
-const AV = '?v=6841d652';   // version des images et musiques, ajoutée aux adresses dans la version installable (évite les vieilles copies)
+const AV = '?v=2937462d';   // version des images et musiques, ajoutée aux adresses dans la version installable (évite les vieilles copies)
 const SPRITES = {
   garden: {
     tree: { src: SP + 'j_cerisier.webp', h: 0.42, dy: 0.006, sway: 0.016, wind: 1 },
@@ -3349,8 +3353,9 @@ const SPR_X = {
     sleigh: { src: SP + 'n_traineau.webp', w: 0.31 },
     moon: { src: SP + 'n_lune.webp', w: 0.18 },
     cloud: { src: SP + 'n_nuage.webp', w: 0.3 },
-    folk: { src: SP + 'n_habitant.webp', h: 0.1175, dy: 0.0025 }, folkDig: { src: SP + 'n_habitant_creuse.webp', h: 0.1175 }, folkThrow: { src: SP + 'n_habitant_jette.webp', h: 0.1175 },
-    folkWalk: { frames: [SP + 'n_habitant_marche_1.webp', SP + 'n_habitant_marche_2.webp', SP + 'n_habitant_marche_3.webp', SP + 'n_habitant_marche_4.webp', SP + 'n_habitant_marche_5.webp', SP + 'n_habitant_marche_6.webp'], h: 0.112 },
+    // habitant refait (TineezAI, 2026-12-01) : toutes les poses dans un même cadre calé sur les bottes, marche en 4 images
+    folk: { src: SP + 'n_habitant.webp', h: 0.1247, fx: 0.478, fy: 0.998, dy: 0.0025 }, folkDig: { src: SP + 'n_habitant_creuse.webp', h: 0.1247 }, folkThrow: { src: SP + 'n_habitant_jette.webp', h: 0.1247 },
+    folkWalk: { frames: [SP + 'n_habitant_marche_1.webp', SP + 'n_habitant_marche_2.webp', SP + 'n_habitant_marche_3.webp', SP + 'n_habitant_marche_2.webp'], h: 0.1247 },
     seal: { src: SP + 'n_phoque.webp', w: 0.12 },
     pond: { src: SP + 'n_etang.webp', w: 0.41 },
     decor: { src: SP + 'n_decor.webp' },
@@ -3472,6 +3477,14 @@ function preloadSprites(th = THEME) {
   for (const k in SPR_X.all) sprImg(SPR_X.all[k].src);
   for (const k in SPR_ICON[th] || {}) sprImg(SP + SPR_ICON[th][k] + '.webp');
 }
+// les images d'une boule (les mêmes que preloadSprites) ; tout le reste est libéré, copies de nuit comprises
+function spritesOf(th) { const s = new Set(), add = x => { if (x) s.add(x); };
+  for (const k in SPRITES[th] || {}) add(SPRITES[th][k].src);
+  for (const k in SPR_X[th] || {}) { const d = SPR_X[th][k]; add(d.src); (d.frames || []).forEach(add); }
+  for (const k in SPR_X.all) add(SPR_X.all[k].src);
+  for (const k in SPR_ICON[th] || {}) add(SP + SPR_ICON[th][k] + '.webp'); return s; }
+function purgeSprites() { const keep = spritesOf(THEME);
+  for (const src in SPR_IMG) if (!keep.has(src)) { const im = SPR_IMG[src]; if (im._night) { im._night.width = im._night.height = 0; im._night = null; } im.onload = null; im.removeAttribute('src'); delete SPR_IMG[src]; } }
 function spriteOf(id) {
   const d = (SPRITES[THEME] || {})[id]; if (!d) return null;
   const im = sprImg(d.src); return im ? { d, im } : null;
@@ -3837,7 +3850,7 @@ function applyTheme() {
   SPR_P = isD() ? SPR_SAND : isSea() ? SPR_BUB : isJ() ? SPR_PETAL : isP() ? SPR_DUST : isR() ? SPR_DROP : isV() ? SPR_EMBER : isF() ? SPR_CONF : isL() ? SPR_MDUST : isO() ? SPR_LEAF : isK() ? SPR_GEM : isU() ? SPR_FEATHER : SPR_SNOW;
   TSTEPS = isD() ? TSTEPS_D : isSea() ? TSTEPS_M : isJ() ? TSTEPS_J : isP() ? TSTEPS_P : isR() ? TSTEPS_R : isV() ? TSTEPS_V : isF() ? TSTEPS_F : isL() ? TSTEPS_L : isO() ? TSTEPS_O : isK() ? TSTEPS_K : isU() ? TSTEPS_U : TSTEPS_S;
   WH.v = 0; WH.on = false; JW.v = 0; JW.on = false; RW.v = 0; RW.on = false; ER.down = false; ER.p = 0; ER.t = 0; ER.m = 1; ER.cd = 0; RH.m = 1; RH.combo = 0; RH.active = 0; RH.pops.length = 0; VCF.p.length = 0; VCF.puffs.length = 0; DF.flash = 0; ZG.on = false; ZG.t = 0; MAG.on = false; MAG.down = false; MAG.c = 0;
-  preloadSprites();
+  preloadSprites(); purgeSprites();
   if (A.filt) A.filt.Q.value = isD() ? 0.6 : 0.8;
 }
 function switchTheme(id) {
@@ -7856,10 +7869,11 @@ function updateCave(dt, mult, frozen) {
   for (let i = LT.geos.length - 1; i >= 0; i--) { const g = LT.geos[i]; g.t += dt; if (lit2(g.x, g.y - GEO_SC * 0.03) || (tst && tst.kind === 'geode' && i === 0)) g.seen = 4; else g.seen = Math.max(0, g.seen - dt);
     if (g.t > g.life && g.seen <= 0 && !(tst && tst.kind === 'geode')) LT.geos.splice(i, 1); }
   // une géode cachée trahit parfois sa place par une petite lueur
+  LT.sgT = (LT.sgT ?? 3) - dt; if (LT.sgT <= 0) { LT.sgT = rand(3, 5); const ids = Object.keys(KHIDE).filter(kHideReady); if (ids.length) { const h = KHIDE[ids[Math.floor(Math.random() * ids.length)]]; for (let q = 0; q < 3; q++) sparks.push({ x: h.x + rand(-0.03, 0.03), y: h.y - rand(0, 0.05), vx: rand(-0.02, 0.02), vy: -0.03, life: 1, t: 0, g: true }); } }
   LT.glintT -= dt; if (LT.glintT <= 0) { LT.glintT = rand(2.5, 4.5); const g = LT.geos[Math.floor(Math.random() * LT.geos.length)]; if (g && g.seen <= 0) sparks.push({ x: g.x + rand(-0.02, 0.02), y: g.y - 0.035, vx: 0, vy: -0.02, life: 0.7, t: 0, g: false }); }
   // les secrets se cachent dans l'ombre : 1 s dans la lumière pour les découvrir
   for (const id in KHIDE) { if (!kHideReady(id)) continue; const h = KHIDE[id];
-    if (lit2(h.x, h.y)) { LT.focus[id] = (LT.focus[id] || 0) + dt; if (LT.focus[id] > 1) { (S.kf || (S.kf = {}))[id] = 1; sfx.found(); checkSecrets(); } } else LT.focus[id] = Math.max(0, (LT.focus[id] || 0) - dt); }
+    if (LT.a > 0.3 && Math.hypot(h.x - LT.x, h.y - LT.y) < LT_R * 1.1) { LT.focus[id] = (LT.focus[id] || 0) + dt; if (LT.focus[id] > 0.6) { (S.kf || (S.kf = {}))[id] = 1; sfx.found(); checkSecrets(); } } else LT.focus[id] = Math.max(0, (LT.focus[id] || 0) - dt); }
   for (let i = KBURST.length - 1; i >= 0; i--) { KBURST[i].t += dt; if (KBURST[i].t > 0.8) KBURST.splice(i, 1); }
   updateCaveFx(dt);
 }
@@ -7912,7 +7926,18 @@ function kEmissive() {
   for (const [x, y, r, a] of E) glowAt(x, y, r, k * a);
 }
 // ce qui n'apparaît qu'à la lumière : géodes et secrets pas encore trouvés
+function kSecretBeacons() {
+  const boost = clamp(1 - (T - (LT.hintT ?? -99)) / 4, 0, 1);
+  for (const id in KHIDE) { if (!kHideReady(id)) continue; const h = KHIDE[id], k = (LT.focus[id] || 0) / 0.6, p = 0.5 + 0.5 * Math.sin(T * 2.6 + h.x * 9);
+    const a = 0.35 + 0.35 * p + boost * 0.6;
+    glowAt(h.x, h.y - 0.02, 0.1 + 0.06 * boost, a * 0.6);
+    ctx.save(); ctx.translate(h.x, h.y - 0.02); ctx.rotate(T * 0.8); ctx.fillStyle = `rgba(255,226,140,${Math.min(1, a).toFixed(3)})`; ctx.beginPath();
+    for (let q = 0; q < 8; q++) { const r = q % 2 ? 0.009 : 0.024 + 0.008 * p + 0.012 * boost, an = q * Math.PI / 4; ctx.lineTo(Math.cos(an) * r, Math.sin(an) * r); } ctx.closePath(); ctx.fill(); ctx.restore();
+    if (boost > 0.01) { ctx.strokeStyle = `rgba(255,226,140,${(boost * 0.8).toFixed(3)})`; ctx.lineWidth = 0.004; ctx.beginPath(); ctx.arc(h.x, h.y - 0.02, 0.05 + 0.08 * (1 - boost), 0, 6.2832); ctx.stroke(); }
+    if (k > 0.02 && k < 1) { ctx.strokeStyle = 'rgba(255,236,170,.9)'; ctx.lineWidth = 0.005; ctx.beginPath(); ctx.arc(h.x, h.y, 0.075, -Math.PI / 2, -Math.PI / 2 + k * 6.2832); ctx.stroke(); } }
+}
 function kInTheLight() {
+  kSecretBeacons();
   for (const g of LT.geos) { if (g.seen <= 0) continue; const al = Math.min(1, g.seen * 1.5), sh = T - g.hit < 0.15 ? Math.sin((T - g.hit) * 80) * 0.006 : 0;
     ctx.save(); ctx.globalAlpha = al; const pu = 0.5 + 0.5 * Math.sin(T * 5);
     ctx.strokeStyle = `rgba(255,236,170,${(0.55 * al * (0.5 + 0.5 * pu)).toFixed(3)})`; ctx.lineWidth = 0.004; ell(g.x, g.y - GEO_SC * 0.03, GEO_SC * 0.05 + pu * 0.01, GEO_SC * 0.042 + pu * 0.01); ctx.stroke();
@@ -8215,6 +8240,15 @@ function aMoonstone(force) {
 }
 // ---- vers luisants (bonus « aurora ») : des points bleus au plafond, avec leurs fils de soie perlés ----
 const WORMS = Array.from({ length: 70 }, (_, i) => { const x = ((i * 0.618) % 1) * 1.8 - 0.9; return { x, y: kCeil(x) + 0.01 + ((i * 0.377) % 1) * 0.06, L: 0.03 + ((i * 0.53) % 1) * 0.09, p: i * 1.9 }; });
+// lueur des vers luisants : dessinée PAR-DESSUS le noir de la grotte (sinon elle disparaît sous l'obscurité)
+function aGlowwormsLight() {
+  if (!owned('aurora')) return; const a = popS('aurora') * (0.75 + 0.25 * smooth(0.1, 0.6, NIGHT));
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (const w of WORMS) { if (w.x * w.x + w.y * w.y > 0.95 || (Math.abs(w.x) < 0.17 && w.y < -0.66)) continue; const on = a * (0.55 + 0.45 * Math.sin(T * 1.3 + w.p)), sway = Math.sin(T * 0.8 + w.p) * 0.003;
+    ctx.globalAlpha = Math.min(1, on * 0.8); ctx.drawImage(lightSpr('#7ad4ff'), w.x - 0.04, w.y - 0.04, 0.08, 0.08); ctx.globalAlpha = 1; ctx.fillStyle = `rgba(170,235,255,${Math.min(1, on).toFixed(3)})`; ell(w.x, w.y, 0.0042, 0.0042); ctx.fill();
+    ctx.fillStyle = `rgba(190,240,255,${(0.55 * on).toFixed(3)})`; for (let q = 1; q <= 3; q++) { ell(w.x + sway * q / 3, w.y + w.L * q / 3, 0.0022, 0.0022); ctx.fill(); } }
+  ctx.restore();
+}
 function aGlowworms(force) {
   if (!owned('aurora') && !force) return; const a = (force ? 1 : popS('aurora')) * (0.5 + 0.5 * smooth(0.1, 0.6, NIGHT) + 0.3);
   ctx.save(); ctx.lineWidth = 0.0008;
@@ -8556,7 +8590,7 @@ function drawSceneK() {
   drawGift();
   if (st > 0.01) { ctx.fillStyle = `rgba(30,10,60,${(0.16 * st).toFixed(3)})`; ctx.fillRect(-1, -1, 2, 2); }
   // le noir de la grotte, troué par la lanterne ; ce qui ne se voit qu'à la lumière ; puis les éclats, qui brillent toujours
-  if (ctx.canvas === cvs || window.__KDARK || window.__LIT) { lightLayer(lightsK(), 0.13 + 0.38 * NIGHT + 0.45 * LT.a, '#08051a'); kEmissive(); }
+  if (ctx.canvas === cvs || window.__KDARK || window.__LIT) { lightLayer(lightsK(), 0.13 + 0.38 * NIGHT + 0.45 * LT.a, '#08051a'); kEmissive(); aGlowwormsLight(); }
   kInTheLight(); kBursts();
   kGems(CLB, true); kGems(CLB, false);
   kSparkleFx();
@@ -9564,7 +9598,7 @@ SPR_ICON.clouds = { tree: 'u_arbre_nuage', house: 'u_maison_nichoir', lamp: 'u_l
   reindeer: 'u_alpaga', church: 'u_tour_vents', market: 'u_poste_pigeons', train: 'u_dirigeable', moon: 'u_lune', aurora: 'i_u_arc_en_ciel', sleigh: 'u_cigogne',
   fireworks: 'i_u_lanternes', bigtree: 'i_u_grand_arbre', more: 'i_u_plumes', cloud: 'u_baleine_nuage', folk: 'u_aviateur', gold: 'i_u_or',
   bear: 'u_chat_nuage', stars: 'i_u_constellation', penguin: 'u_agneau', igloo: 'u_escalier_nuages', owl: 'u_paon' };
-Object.assign(SPR_X.clouds, { u_decor: { src: SPU('decor'), w: 2 }, u_terrasse: { src: SPU('terrasse'), w: 2 }, u_sol: { src: SPU('sol'), w: 2 }, u_bas: { src: SPU('bas'), w: 2 }, u_dessous: { src: SPU('dessous'), w: 2 }, u_ile: { src: SPU('ile'), w: 2 } });
+Object.assign(SPR_X.clouds, { u_decor: { src: SPU('decor'), w: 2 }, u_bas: { src: SPU('bas'), w: 2 }, u_ile: { src: SPU('ile'), w: 2 } });
 // une image posée sur son point d'ancrage (x, y), à l'échelle sc ; flip = miroir ; rot = rotation autour du point d'ancrage
 function uSpr(k, x, y, sc = 1, flip = false, cyc, nk = 1, rot = 0) {
   if (window.__GAB) return null; const s = sprX(k, cyc); if (!s) return null; const w = s.w * sc, h = s.h * sc, fx = s.d.fx ?? 0.5, fy = s.d.fy ?? 1;
@@ -12896,9 +12930,12 @@ function nudgeHide() { const co = $('#coach'); co.classList.remove('on'); setTim
 function nudgeTick(dt) {
   if (TUTO.step >= 0 || !S.shaken) return;
   if (NUDGE.until) { if (T > NUDGE.until || revealOpen || shelfOpen) nudgeHide(); else { const a = NUDGE.at && NUDGE.at(); if (a) coachAt($('#coach'), a[0], a[1], a[2]); } return; }
-  if (revealOpen || shelfOpen || T - (NUDGE.t0 || -99) < 12) return;   // jamais deux conseils coup sur coup
+  // ce que le joueur a déjà fait ne lui est plus jamais expliqué
+  if (!TIPS.gift && S.gifts > 0) { TIPS.gift = 9; tipSave(); } if (!TIPS.storm && S.storms > 0) { TIPS.storm = 1; tipSave(); }
+  // au plus un conseil toutes les 5 minutes, et jamais dans la première minute de la partie
+  if (revealOpen || shelfOpen || T < 60 || T - (NUDGE.t0 || -999) < 300) return;   // jamais deux conseils coup sur coup
   // un cadeau posé qu'on ne ramasse pas : on montre où toucher (les 2 premiers cadeaux)
-  if (gift && gift.landed >= 0 && gift.t - gift.landed > 1.5 && (TIPS.gift || 0) < 2) { TIPS.gift = (TIPS.gift || 0) + 1; tipSave();
+  if (gift && gift.landed >= 0 && gift.t - gift.landed > 2.5 && !TIPS.gift) { TIPS.gift = 1; tipSave();
     return nudgeShow(ZH ? '一份礼物！' : 'Un cadeau !', ZH ? '在它消失前<u>点一下</u>' : '<u>Touche-le</u> avant qu’il disparaisse', 6, 'gift'); }
   // la jauge de tempête se remplit pour la première fois
   if (!TIPS.storm && !storm && E > 0.45) { TIPS.storm = 1; tipSave();
@@ -12909,8 +12946,9 @@ function nudgeTick(dt) {
   // le geste de la boule : s'il n'a pas servi depuis 2 min de jeu actif, un rappel doux (2 fois au plus par séance)
   const g = GESTURE[THEME]; if (!g) return; const c = g[1]() || 0;
   if (NUDGE.use[THEME] === undefined || c !== NUDGE.cnt[THEME]) { NUDGE.cnt[THEME] = c; NUDGE.use[THEME] = T; return; }
-  if (T - NUDGE.use[THEME] > 150 && T - lastInput < 8 && (NUDGE.rem[THEME] || 0) < 2) {
-    NUDGE.rem[THEME] = (NUDGE.rem[THEME] || 0) + 1; NUDGE.use[THEME] = T;
+  // rappel du geste : une seule fois par boule, et seulement si le joueur ne l'a presque jamais utilisé
+  if (T - NUDGE.use[THEME] > 240 && T - lastInput < 8 && c < 3 && !(TIPS.rem || {})[THEME]) {
+    (TIPS.rem = TIPS.rem || {})[THEME] = 1; tipSave(); NUDGE.use[THEME] = T;
     const st = TSTEPS.find(s => s.kind === g[0]); if (!st) return;
     nudgeShow(typeof st.text === 'function' ? st.text() : st.text, st.sub || '', 6, g[0] === 'flip' ? 'flip' : g[0], g[0] === 'flip' ? '#bFlip' : null);
   }
