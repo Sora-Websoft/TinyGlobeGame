@@ -205,8 +205,10 @@ export async function createMoonAsync(url = MODEL_URL) {
   return createMoon({ models });
 }
 export function createMoon(opts = {}) {
-  const R = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+  // pas de « high-performance » : sur un téléphone, ça réveille la grosse puce graphique pour rien (chauffe, batterie)
+  const R = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   R.setPixelRatio(1); R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap;
+  R.shadowMap.autoUpdate = false; let shadowTick = 0;   // ombres recalculées une image sur deux (voir render)
   R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 0.95; R.setClearColor(0x000000, 0);
   const { scene, objs, anim, sun, models: MD } = buildScene(opts), cam = makeCamera(), root = new THREE.Group();
   while (scene.children.length) root.add(scene.children[0]); scene.add(root);
@@ -253,6 +255,7 @@ export function createMoon(opts = {}) {
     shuttle.visible = !!st.sleigh; if (st.sleigh) { const p = skyAt(st.sleigh.x, st.sleigh.y); if (p) shuttle.position.copy(p); shuttle.rotation.set(0, 0, Math.sin(st.t * 1.3) * 0.08); }
     comets.forEach((c, k) => { const q = st.comets && st.comets[k]; c.visible = !!q && q.a > 0.002; if (!c.visible) return; const p = skyAt(q.x, q.y); if (p) c.position.copy(p);
       c.scale.setScalar(q.a); c.userData.tick(st.t, k); });
+    if ((shadowTick++ & 1) === 0) R.shadowMap.needsUpdate = true;
     R.render(scene, cam); return R.domElement;
   }
   // position d'un objet à l'écran (coordonnées du jeu : −1..1, y vers le bas)
@@ -265,10 +268,19 @@ export function createMoon(opts = {}) {
     const pose = EXTRA[id] && id !== 'folk' ? [o.position.clone(), o.rotation.clone()] : null; if (pose) { o.position.set(0, 0, 0); o.rotation.set(id === 'plane' ? 0.35 : 0.15, id === 'plane' ? 0.7 : -0.5, 0); }
     const ry = root.rotation.y; root.rotation.y = 0; o.visible = true; const sc = o.scale.clone(); if (base[id]) o.scale.copy(base[id]); root.updateMatrixWorld(true); scene.updateMatrixWorld(true);
     const box = new THREE.Box3().setFromObject(o), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() * 0.55;
-    icam.position.set(c.x + r * 0.9, c.y + r * 0.7, c.z + r * 2.5); icam.lookAt(c); const ks = size; R.setSize(px, px, false); R.render(scene, icam);
+    icam.position.set(c.x + r * 0.9, c.y + r * 0.7, c.z + r * 2.5); icam.lookAt(c); const ks = size; R.setSize(px, px, false); R.shadowMap.needsUpdate = true; R.render(scene, icam);
     const out = document.createElement('canvas'); out.width = out.height = px; out.getContext('2d').drawImage(R.domElement, 0, 0);
     if (pose) { o.position.copy(pose[0]); o.rotation.copy(pose[1]); }
     o.scale.copy(sc); root.rotation.y = ry; keep.forEach(([c, v]) => c.visible = v); if (ks) R.setSize(ks, ks, false); size = ks; return out;
   }
-  return { render, proj, icon, LAYOUT, has: { cloud: comets.length > 0, plane: !!MD.plane, sleigh: !!MD.sleigh } };
+  // on quitte la Lune : tout ce que la carte graphique garde (modèles, textures, ombres, contexte WebGL) est rendu
+  function dispose() {
+    const seen = new Set();
+    scene.traverse(o => { if (o.geometry && !seen.has(o.geometry)) { seen.add(o.geometry); o.geometry.dispose(); }
+      const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : [];
+      for (const m of ms) { if (seen.has(m)) continue; seen.add(m); for (const k in m) { const v = m[k]; if (v && v.isTexture && !seen.has(v)) { seen.add(v); v.dispose(); } } m.dispose(); } });
+    if (sun.shadow && sun.shadow.map) sun.shadow.map.dispose();
+    R.dispose(); try { R.forceContextLoss(); } catch (e) {}
+  }
+  return { render, proj, icon, dispose, LAYOUT, has: { cloud: comets.length > 0, plane: !!MD.plane, sleigh: !!MD.sleigh } };
 }
