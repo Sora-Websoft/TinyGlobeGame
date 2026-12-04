@@ -4783,7 +4783,7 @@ function drawOwl() {
    twinkle: petites lumières qui scintillent la nuit [x, y, couleur]
    ===================================================================== */
 const SP = 'assets/sprites/';
-const AV = '?v=78bd394c';   // version des images et musiques, ajoutée aux adresses dans la version installable (évite les vieilles copies)
+const AV = '?v=430f18f5';   // version des images et musiques, ajoutée aux adresses dans la version installable (évite les vieilles copies)
 document.querySelectorAll('#reveal .rv-rays, #modal .vRaysI').forEach(i => { i.src = 'assets/forge/f_rayons.webp' + AV; });   // rayons d'or de la carte et de la victoire (finale_legere.json)
 const SPRITES = {
   garden: {
@@ -5336,7 +5336,7 @@ const THEMES = {
 };
 const ORDER = ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano', 'fair', 'lune', 'forest', 'cave', 'clouds', 'library', 'chocolate', 'dino'];
 // boules codées mais pas encore publiées : « Bientôt » sur l'étagère (le raccourci de dev #cave les ouvre quand même)
-const SOON = new Set([]), avail = id => !!THEMES[id] && (!SOON.has(id) || location.hash === '#' + id);
+const SOON = new Set(['dino']), avail = id => !!THEMES[id] && (!SOON.has(id) || location.hash === '#' + id);
 const SNAME = { snow: (ZH ? "冬日村庄" : 'Village d’hiver'), desert: (ZH ? "沙漠" : 'Désert'), sea: (ZH ? "海底世界" : 'Fond marin'), garden: (ZH ? "日式庭园" : 'Jardin japonais'), planet: (ZH ? "小小星球" : 'Petite planète'), paris: (ZH ? "雨中巴黎" : 'Paris sous la pluie'), volcano: (ZH ? "火山岛" : 'L’île volcanique') , fair: (ZH ? "夜间游乐场" : 'Fête foraine') , lune: (ZH ? "月球基地" : 'Base lunaire'), forest: (ZH ? "秋日森林" : 'Forêt d’automne'), cave: (ZH ? "水晶洞穴" : 'Grotte aux cristaux'), clouds: (ZH ? "云中岛" : 'L’île dans les nuages'), dino: (ZH ? "恐龙谷" : "Vallée des dinosaures"), chocolate: (ZH ? "巧克力工厂" : "La chocolaterie"), library: (ZH ? "魔法图书馆" : "Bibliothèque enchantée") };
 const TXT = {
   snow: {
@@ -15158,7 +15158,7 @@ SPR_X.chocolate = {
   folkWalk: { frames: [SPH('patissier_marche'), SPH('patissier')], w: 0.0469, fx: 0.3488, fy: 0.9771, fps: 4 },
   folkThrow: { src: SPH('patissier_lance'), w: 0.0469, fx: 0.3488, fy: 0.9771 },
 };
-SPR_ICON.chocolate = { tree: 'c_arbre_sucettes', house: 'c_boutique', lamp: 'c_lampadaire', snowman: 'c_ourson', pond: 'c_cascade', plane: 'c_bateau', house2: 'c_machine_chewing_gum', reindeer: 'c_caniche', church: 'c_cheminees', market: 'c_chariot', train: 'c_cabine', moon: 'c_lune_biscuit', aurora: 'i_c_arc_en_ciel', sleigh: 'c_patissier_volant', cloud: 'c_nuage_barbe_a_papa', folk: 'c_patissier', gold: 'i_c_or', bear: 'c_chaton', penguin: 'c_bebe_ourson', igloo: 'c_maison_pain_epices', owl: 'c_licorne' };
+SPR_ICON.chocolate = { tree: 'c_arbre_sucettes', house: 'c_boutique', lamp: 'c_lampadaire', snowman: 'c_ourson', pond: 'c_cascade', plane: 'c_bateau', house2: 'c_machine_chewing_gum', reindeer: 'c_caniche', church: 'c_cheminees', market: 'c_chariot', train: 'c_cabine', moon: 'c_lune_biscuit', aurora: 'i_c_arc_en_ciel', sleigh: 'c_patissier_volant', cloud: 'c_nuage_barbe_a_papa', folk: 'c_patissier', gold: 'i_c_or', bear: 'c_chaton', penguin: 'c_bebe_ourson', igloo: 'c_maison_pain_epices', owl: 'c_licorne', fireworks: 'i_c_bulles', stars: 'i_c_constellation', bigtree: 'i_c_grande_fabrique' };
 function hSpr(k, x, y, sc = 1, flip = false, cyc, nk = 1, rot = 0) {
   if (window.__GAB) return null; const s = sprX(k, cyc); if (!s) return null; const w = s.w * sc, h = s.h * sc, fx = s.d.fx ?? 0.5, fy = s.d.fy ?? 1;
   if (rot) { ctx.save(); ctx.translate(x, y); ctx.rotate(rot); blitN(s.im, -(flip ? 1 - fx : fx) * w, -fy * h, w, h, flip, nk); ctx.restore(); return true; }
@@ -20248,7 +20248,7 @@ if (location.hash === '#lune') { ['snow', 'desert', 'sea', 'garden', 'planet', '
 if (location.hash === '#fair') { ['snow', 'desert', 'sea', 'garden', 'planet', 'paris', 'volcano'].forEach(id => { const g = gOf(id); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); }); SH.cur = 'fair'; }
 if (location.hash === '#paris') { ['snow', 'desert', 'sea', 'garden', 'planet'].forEach(id => { const g = gOf(id); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); }); SH.cur = 'paris'; }
 if (location.hash === '#garden') { const g = gOf('sea'); g.done = true; g.started = true; g.stars = Math.max(1, g.stars || 0); SH.cur = 'garden'; }
-THEME = avail(SH.cur) && unlocked(SH.cur) ? SH.cur : 'snow';
+THEME = avail(SH.cur) && unlocked(SH.cur) ? SH.cur : (ORDER.filter(id => avail(id) && unlocked(id)).pop() || 'snow');
 // on avait quitté le jeu dans une boule mêlée : on y revient, avec sa sauvegarde
 { const k = (FG.cur || '').split('+'), [ma, mb] = k; let has = false; try { has = k.length === 2 && !!THEMES[ma] && !!THEMES[mb] && !!localStorage.getItem(mixKey(ma, mb)); } catch (e) {}
   if (has) { HY = { a: ma, b: mb }; THEME = mb; mixImgs(ma, mb); } else if (FG.cur) { FG.cur = null; fgSave(); } }
